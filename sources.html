@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Where the numbers come from — DC Metro School Districts</title>
+<meta name="description" content="The districts' own documents, and how each number was checked.">
+<meta property="og:title" content="Where the numbers come from">
+<meta property="og:description" content="The districts' own documents, and how each number was checked.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231e3a8a'/%3E%3Crect x='7' y='16' width='4' height='9' fill='%231a8cc4'/%3E%3Crect x='14' y='11' width='4' height='14' fill='%23f59e0b'/%3E%3Crect x='21' y='6' width='4' height='19' fill='%2334d399'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --acps: #1a8cc4;       /* ACPS teal-blue */
+    --acps-soft: #e6f4fb;
+    --fcps: #1f5e3a;       /* FCPS dark green */
+    --fcps-soft: #e8f3ec;
+    --aps:  #d97706;       /* APS Arlington gold/orange */
+    --aps-soft: #fef3c7;
+    --fccps: #6b21a8;      /* Falls Church purple */
+    --fccps-soft: #f3e8ff;
+    --lcps:  #991b1b;      /* Loudoun deep red */
+    --lcps-soft: #fee2e2;
+    --pwcs:  #1e3a8a;      /* Prince William navy */
+    --pwcs-soft: #dbeafe;
+    --mcps:  #b3257a;      /* Montgomery County magenta */
+    --mcps-soft: #fce4f1;
+    --pgcps: #0f766e;      /* Prince George's County deep teal */
+    --pgcps-soft: #ccfbf1;
+    --ink: #1d2330;
+    --muted: #5b6573;
+    --line: #e5e8ee;
+    --warn: #b45309;
+    --warn-soft: #fef3c7;
+    --good: #15803d;
+    --bad: #b91c1c;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    background: #fafbfc;
+    line-height: 1.55;
+  }
+  header.hero {
+    background: linear-gradient(120deg, #0e3a52 0%, #1a8cc4 50%, #1f5e3a 100%);
+    color: #fff;
+    padding: 48px 32px 56px;
+  }
+  header.hero .wrap { max-width: 1200px; margin: 0 auto; }
+  header.hero h1 {
+    margin: 0 0 8px;
+    font-size: 2.1rem;
+    letter-spacing: -0.01em;
+  }
+  header.hero p { margin: 6px 0; color: #d6e8f1; max-width: 900px; }
+  header.hero .meta { font-size: 0.85rem; color: #b8d3e0; margin-top: 18px; }
+
+  nav.toc {
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+    position: sticky; top: 0; z-index: 50;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  }
+  nav.toc .wrap {
+    max-width: 1200px; margin: 0 auto; padding: 10px 32px;
+    display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 0.92rem;
+  }
+  nav.toc a {
+    color: var(--muted); text-decoration: none; padding: 6px 4px; border-bottom: 2px solid transparent;
+  }
+  nav.toc a:hover { color: var(--ink); border-bottom-color: var(--acps); }
+
+  main { max-width: 1200px; margin: 0 auto; padding: 32px; }
+  section { margin-bottom: 56px; }
+  h2.section-title {
+    margin: 0 0 6px;
+    font-size: 1.5rem;
+    border-left: 4px solid var(--acps);
+    padding-left: 12px;
+  }
+  h2.section-title .sub {
+    display: block; font-size: 0.85rem; font-weight: 400; color: var(--muted); margin-top: 4px;
+  }
+
+  .card-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+    margin-top: 18px;
+  }
+  @media (max-width: 1100px) { .card-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 700px) { .card-grid { grid-template-columns: 1fr; } }
+
+  .district-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 22px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .district-card.acps { border-top: 4px solid var(--acps); }
+  .district-card.fcps { border-top: 4px solid var(--fcps); }
+  .district-card.aps  { border-top: 4px solid var(--aps); }
+  .district-card.fccps { border-top: 4px solid var(--fccps); }
+  .district-card.lcps  { border-top: 4px solid var(--lcps); }
+  .district-card.pwcs  { border-top: 4px solid var(--pwcs); }
+  .district-card.mcps  { border-top: 4px solid var(--mcps); }
+  .district-card.pgcps { border-top: 4px solid var(--pgcps); }
+  .district-card h3 {
+    margin: 0 0 4px;
+    font-size: 1.12rem;
+    display: flex; align-items: baseline; gap: 10px;
+  }
+  .district-card .tag {
+    font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;
+    padding: 3px 8px; border-radius: 4px;
+  }
+  .district-card.acps .tag { background: var(--acps-soft); color: var(--acps); }
+  .district-card.fcps .tag { background: var(--fcps-soft); color: var(--fcps); }
+  .district-card.aps  .tag { background: var(--aps-soft);  color: var(--aps); }
+  .district-card.fccps .tag { background: var(--fccps-soft); color: var(--fccps); }
+  .district-card.lcps  .tag { background: var(--lcps-soft);  color: var(--lcps); }
+  .district-card.pwcs  .tag { background: var(--pwcs-soft);  color: var(--pwcs); }
+  .district-card.mcps  .tag { background: var(--mcps-soft);  color: var(--mcps); }
+  .district-card.pgcps .tag { background: var(--pgcps-soft); color: var(--pgcps); }
+  .district-card .tagline { color: var(--muted); font-size: 0.88rem; margin-bottom: 14px; }
+  .district-card h4.card-subhead {
+    margin: 18px 0 6px;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    font-weight: 700;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--line);
+  }
+  .district-card.acps h4.card-subhead { color: var(--acps); border-bottom-color: var(--acps-soft); }
+  .district-card.fcps h4.card-subhead { color: var(--fcps); border-bottom-color: var(--fcps-soft); }
+  .district-card.aps  h4.card-subhead { color: var(--aps);  border-bottom-color: var(--aps-soft); }
+  .district-card.fccps h4.card-subhead { color: var(--fccps); border-bottom-color: var(--fccps-soft); }
+  .district-card.lcps  h4.card-subhead { color: var(--lcps);  border-bottom-color: var(--lcps-soft); }
+  .district-card.pwcs  h4.card-subhead { color: var(--pwcs);  border-bottom-color: var(--pwcs-soft); }
+  .district-card.mcps  h4.card-subhead { color: var(--mcps);  border-bottom-color: var(--mcps-soft); }
+  .district-card.pgcps h4.card-subhead { color: var(--pgcps); border-bottom-color: var(--pgcps-soft); }
+
+  /* "Pending verification" badge for unconfirmed data */
+  .pending-badge {
+    display: inline-block;
+    background: var(--warn-soft);
+    color: var(--warn);
+    font-size: 0.62rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 1px 5px;
+    border-radius: 3px;
+    margin-left: 4px;
+    vertical-align: 1px;
+    border: 1px solid #f0d090;
+  }
+  /* "Data pending" placeholder cell */
+  .data-pending {
+    color: var(--muted);
+    font-style: italic;
+    font-size: 0.85rem;
+  }
+
+  .stat-row {
+    display: flex; justify-content: space-between; padding: 8px 0;
+    border-bottom: 1px dashed var(--line); font-size: 0.94rem;
+  }
+  .stat-row:last-child { border-bottom: none; }
+  .stat-row .label { color: var(--muted); }
+  .stat-row .val { font-weight: 600; text-align: right; }
+
+  table.compare {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-top: 16px;
+    font-size: 0.92rem;
+  }
+  table.compare th, table.compare td {
+    padding: 11px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  table.compare th {
+    background: #f4f6f9; font-weight: 600; color: var(--ink);
+  }
+  table.compare th.acps-col { background: var(--acps-soft); color: var(--acps); }
+  table.compare th.fcps-col { background: var(--fcps-soft); color: var(--fcps); }
+  table.compare th.aps-col  { background: var(--aps-soft);  color: var(--aps); }
+  table.compare th.fccps-col { background: var(--fccps-soft); color: var(--fccps); }
+  table.compare th.lcps-col  { background: var(--lcps-soft);  color: var(--lcps); }
+  table.compare th.pwcs-col  { background: var(--pwcs-soft);  color: var(--pwcs); }
+  table.compare th.mcps-col  { background: var(--mcps-soft);  color: var(--mcps); }
+  table.compare th.pgcps-col { background: var(--pgcps-soft); color: var(--pgcps); }
+  table.compare .stack { display: block; padding: 1px 0; font-size: 0.92em; }
+  table.compare .stack-label { color: var(--muted); font-size: 0.75em; text-transform: uppercase; letter-spacing: 0.04em; margin-right: 4px; }
+
+  /* Dashboard table — top-of-page summary */
+  .dashboard-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 0 -32px 0 -32px;
+    padding: 0 32px;
+  }
+  table.dashboard {
+    width: 100%;
+    min-width: 1100px;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-top: 18px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  table.dashboard th, table.dashboard td {
+    padding: 14px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+    font-size: 0.92rem;
+  }
+  table.dashboard thead th {
+    text-align: center;
+    font-size: 0.95rem;
+    padding: 14px 8px;
+    border-bottom: 2px solid var(--ink);
+  }
+  table.dashboard thead th:first-child {
+    text-align: left;
+    background: #f4f6f9;
+    color: var(--ink);
+  }
+  table.dashboard tbody td {
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  table.dashboard tbody td:first-child {
+    text-align: left;
+    font-weight: 500;
+    color: var(--muted);
+    background: #fafbfc;
+    width: 18%;
+    min-width: 170px;
+  }
+  table.dashboard .winner {
+    background: #ecfdf5;
+    color: var(--good);
+    font-weight: 700;
+  }
+  table.dashboard .winner::after { content: " ★"; font-size: 0.8em; }
+  table.dashboard .perk {
+    text-align: left !important;
+    font-weight: 400 !important;
+    font-size: 0.85rem !important;
+    color: var(--ink) !important;
+    line-height: 1.45;
+  }
+  table.dashboard tr:last-child td { border-bottom: none; }
+  table.dashboard .acps-col { background: var(--acps-soft); color: var(--acps); }
+  table.dashboard .fcps-col { background: var(--fcps-soft); color: var(--fcps); }
+  table.dashboard .aps-col  { background: var(--aps-soft);  color: var(--aps); }
+  table.dashboard .fccps-col { background: var(--fccps-soft); color: var(--fccps); }
+  table.dashboard .lcps-col  { background: var(--lcps-soft);  color: var(--lcps); }
+  table.dashboard .pwcs-col  { background: var(--pwcs-soft);  color: var(--pwcs); }
+  table.dashboard .mcps-col  { background: var(--mcps-soft);  color: var(--mcps); }
+  table.dashboard .pgcps-col { background: var(--pgcps-soft); color: var(--pgcps); }
+  table.compare tr:last-child td { border-bottom: none; }
+  table.compare tr:nth-child(even) td:first-child { background: #fafbfc; }
+  table.compare td.label { font-weight: 500; color: var(--muted); width: 28%; }
+  table.compare .num { font-variant-numeric: tabular-nums; }
+  table.compare .higher { color: var(--good); font-weight: 600; }
+  table.compare .lower { color: var(--muted); }
+
+  .callout {
+    background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--acps);
+    padding: 14px 18px; border-radius: 6px; margin: 16px 0; font-size: 0.92rem;
+  }
+  .callout.warn { border-left-color: var(--warn); background: var(--warn-soft); }
+  .callout strong { color: var(--ink); }
+
+  .source-list {
+    list-style: none; padding: 0; margin: 14px 0 0; font-size: 0.85rem; color: var(--muted);
+  }
+  .source-list li { padding: 4px 0; }
+  .source-list a { color: var(--acps); text-decoration: none; }
+  .source-list a:hover { text-decoration: underline; }
+  .source-list .doc {
+    display: inline-block; font-size: 0.7rem; padding: 2px 6px; background: #f0f2f6;
+    border-radius: 3px; margin-right: 6px; color: var(--muted); font-weight: 600;
+  }
+
+  .takeaways {
+    background: linear-gradient(135deg, var(--acps-soft) 0%, var(--fcps-soft) 100%);
+    border: 1px solid var(--line); border-radius: 12px; padding: 22px 26px;
+  }
+  .takeaways h3 { margin-top: 0; }
+  .takeaways ul { margin: 0; padding-left: 20px; }
+  .takeaways li { margin: 6px 0; }
+
+  footer {
+    background: #1d2330; color: #c5cdd8; padding: 28px 32px; margin-top: 60px;
+    font-size: 0.86rem;
+  }
+  footer .wrap { max-width: 1200px; margin: 0 auto; }
+  footer a { color: #6db4d4; }
+
+  details { margin: 12px 0; }
+  details summary {
+    cursor: pointer; font-weight: 600; color: var(--ink); padding: 8px 0;
+    font-size: 0.95rem;
+  }
+  details[open] summary { color: var(--acps); }
+
+  .scale-mini {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 14px;
+  }
+  @media (max-width: 700px) { .scale-mini { grid-template-columns: repeat(2, 1fr); } }
+
+  /* ============== QHP visual de-emphasis ============== */
+  table.dashboard tr.qhp-row td {
+    background-color: #fafbfc;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  table.dashboard tr.qhp-row td:first-child {
+    color: var(--muted);
+  }
+  table.dashboard tr.qhp-row td.winner {
+    background-color: #ecfdf5;
+    color: var(--good);
+    font-weight: 700;
+  }
+  table.dashboard tr.qhp-row td.perk {
+    color: var(--muted);
+  }
+  /* "RECOMMENDED" badge for typical family-choice PPO plans */
+  .pop-badge {
+    display: inline-block;
+    background: var(--good);
+    color: #fff;
+    font-size: 0.6rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 2px 6px;
+    border-radius: 3px;
+    margin-left: 6px;
+    vertical-align: 2px;
+  }
+  .qhp-tag {
+    display: inline-block;
+    background: #f0f2f6;
+    color: var(--muted);
+    font-size: 0.6rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 2px 6px;
+    border-radius: 3px;
+    margin-left: 6px;
+    vertical-align: 2px;
+    border: 1px solid var(--line);
+  }
+
+  /* ============== Mobile-only / Desktop-only ============== */
+  .mobile-only { display: none; }
+  .mobile-hint { display: none; }
+
+  /* ============== Mobile responsive — narrow screens ============== */
+  @media (max-width: 700px) {
+    body { font-size: 15px; }
+
+    .mobile-only { display: block; }
+    .mobile-hint { display: inline-block; }
+
+    /* Hero: tighter padding on mobile */
+    header.hero { padding: 28px 18px 32px; }
+    header.hero h1 { font-size: 1.55rem; line-height: 1.25; }
+    header.hero p { font-size: 0.92rem; }
+    header.hero .meta { font-size: 0.78rem; line-height: 1.55; }
+    header.hero .draft-badge { display: inline-block; margin-top: 6px; }
+
+    /* Nav: scroll horizontally instead of wrapping */
+    nav.toc .wrap {
+      padding: 8px 16px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      gap: 14px;
+      font-size: 0.85rem;
+    }
+    nav.toc a { white-space: nowrap; padding: 4px 2px; }
+
+    /* Main content: reduce padding */
+    main { padding: 18px 16px; }
+
+    /* Section titles: smaller */
+    h2.section-title { font-size: 1.2rem; padding-left: 10px; }
+    h2.section-title .sub { font-size: 0.78rem; }
+
+    /* Cards: tighter padding */
+    .district-card { padding: 16px 16px; border-radius: 8px; }
+    .district-card h3 { font-size: 1.02rem; }
+    .district-card .tagline { font-size: 0.8rem; }
+    .district-card h4.card-subhead { font-size: 0.72rem; margin: 14px 0 4px; }
+
+    /* Stat-row stack vertically on tight screens */
+    .stat-row {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 7px 0;
+      font-size: 0.85rem;
+    }
+    .stat-row .label {
+      font-size: 0.78rem;
+      margin-bottom: 2px;
+    }
+    .stat-row .val {
+      text-align: left;
+      font-size: 0.92rem;
+    }
+
+    /* Tables: wrap with scroll, add subtle indicator */
+    .dashboard-wrap {
+      margin: 0 -16px;
+      padding: 0 16px;
+      position: relative;
+    }
+    .dashboard-wrap::after {
+      content: "← swipe →";
+      display: block;
+      text-align: center;
+      font-size: 0.7rem;
+      color: var(--muted);
+      padding: 4px 0;
+    }
+
+    /* Compact table cells */
+    table.dashboard th, table.dashboard td {
+      padding: 8px 8px;
+      font-size: 0.82rem;
+    }
+    table.dashboard thead th { padding: 8px 6px; font-size: 0.85rem; }
+
+    table.compare th, table.compare td {
+      padding: 8px 10px;
+      font-size: 0.83rem;
+    }
+
+    /* Callouts: tighter */
+    .callout, .callout.warn { padding: 12px 14px; font-size: 0.85rem; }
+    .callout ul, .callout.warn ul { margin-left: 14px; padding-left: 4px; }
+
+    /* Details/toggles: tighter padding */
+    details summary { font-size: 0.92rem; padding: 10px 0; }
+
+    /* Takeaways: tighter */
+    .takeaways { padding: 16px 18px; }
+    .takeaways h3 { font-size: 1.02rem; }
+    .takeaways li { font-size: 0.86rem; }
+
+    /* Footer: compact */
+    footer { padding: 18px 16px; font-size: 0.78rem; }
+  }
+
+  /* ============== Mobile compact summary card (visible only on mobile) ============== */
+  .mobile-summary {
+    display: none;
+    background: linear-gradient(135deg, var(--lcps-soft) 0%, var(--pwcs-soft) 100%);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 18px;
+    font-size: 0.86rem;
+    line-height: 1.55;
+  }
+  .mobile-summary h3 { margin: 0 0 6px; font-size: 0.95rem; }
+  .mobile-summary p { margin: 6px 0; }
+  .mobile-summary strong { color: var(--ink); }
+  @media (max-width: 700px) {
+    .mobile-summary { display: block; }
+  }
+  .scale-mini .cell {
+    background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px;
+  }
+  .scale-mini .cell .label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .scale-mini .cell .num { font-size: 1.1rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+  .draft-badge {
+    display: inline-block; background: var(--warn-soft); color: var(--warn);
+    font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+    padding: 3px 8px; border-radius: 3px; margin-left: 8px; vertical-align: middle;
+  }
+
+  /* ---------- tools ---------- */
+  section { --sec: var(--acps); }
+  body { background: linear-gradient(180deg, #f3f7ff 0, #fbfaf6 420px, #fafbfc 100%); }
+  header.hero { background: linear-gradient(120deg, #1e3a8a 0%, #1a8cc4 32%, #0f766e 62%, #b3257a 100%); }
+  header.hero p { color: #eef6fb; } header.hero .meta { color: #fff; letter-spacing: .04em; }
+  .strip { display: flex; height: 8px; } .strip span { flex: 1; }
+  nav.toc .wrap { gap: 6px 8px; }
+  nav.toc a { background: #f1f4f9; background: color-mix(in srgb, var(--sec) 12%, #fff); color: var(--sec); font-weight: 700; border-radius: 999px; padding: 5px 12px; border: 1px solid color-mix(in srgb, var(--sec) 30%, #fff); }
+  nav.toc a:hover { background: var(--sec); color: #fff; border-color: var(--sec); }
+  h2.section-title { border-left: 8px solid var(--sec); background: #f1f4f9; background: linear-gradient(90deg, color-mix(in srgb, var(--sec) 16%, #fff), color-mix(in srgb, var(--sec) 3%, #fff)); padding: 12px 16px; border-radius: 10px; color: color-mix(in srgb, var(--sec) 70%, #000); }
+  h2.section-title .sub { color: #3f4856; }
+  .tool { background: #fff; background: linear-gradient(180deg, color-mix(in srgb, var(--sec) 9%, #fff) 0, #fff 130px); border: 1px solid color-mix(in srgb, var(--sec) 28%, #fff); border-top: 6px solid var(--sec); border-radius: 12px; padding: 18px 20px; margin: 14px 0 8px; box-shadow: 0 2px 8px rgba(30,58,138,.07); }
+  .tool .controls { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: flex-end; margin-bottom: 14px; }
+  .tool .controls > div { min-width: 0; max-width: 100%; }
+  .tool label { display: block; font-size: .8rem; font-weight: 700; color: color-mix(in srgb, var(--sec) 75%, #000); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 4px; }
+  .tool select { font-size: 1rem; padding: 8px 10px; border: 2px solid color-mix(in srgb, var(--sec) 45%, #fff); border-radius: 8px; background: #fff; color: var(--ink); max-width: 100%; }
+  .tool input[type=range] { width: 240px; max-width: 100%; accent-color: var(--sec); }
+  .tool .check { display: flex; align-items: center; gap: 8px; font-size: .95rem; }
+  .tool .check label { margin: 0; text-transform: none; letter-spacing: 0; font-size: .95rem; color: var(--ink); font-weight: 600; }
+  .tool .check input { width: 18px; height: 18px; accent-color: var(--sec); }
+  .bar-row { display: grid; grid-template-columns: 210px 1fr; column-gap: 12px; align-items: center; padding: 5px 0; border-top: 1px solid #eef1f5; }
+  .bar-row:first-child { border-top: 0; }
+  .bar-name { font-size: .92rem; } .bar-sub { color: var(--muted); font-size: .8rem; }
+  .dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; }
+  .bar-track { position: relative; display: flex; align-items: center; gap: 8px; min-height: 26px; }
+  .bar-track.none { color: var(--muted); font-size: .85rem; font-style: italic; }
+  .bar-fill { flex: 0 0 auto; height: 22px; border-radius: 6px; min-width: 4px; transition: width .25s; box-shadow: inset 0 -3px 0 rgba(0,0,0,.12); }
+  .bar-val { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; font-size: .95rem; }
+  .bar-note { grid-column: 2; font-size: .76rem; color: var(--muted); margin-top: -2px; }
+  .star { color: #d97706; }
+  #cc-chart svg { width: 100%; height: auto; display: block; background: #fff; border-radius: 8px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .lg { font: inherit; font-size: .8rem; border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 4px 10px; cursor: pointer; color: var(--ink); }
+  .lg.off { opacity: .45; text-decoration: line-through; } span.lg { cursor: default; text-decoration: none; }
+  .dtag { display: inline-block; color: #fff; font-size: .72rem; font-weight: 700; border-radius: 4px; padding: 1px 6px; margin-right: 4px; letter-spacing: .03em; }
+  .sbar { display: flex; height: 14px; background: #f0f2f5; border-radius: 4px; overflow: hidden; } .sbar span { display: block; height: 100%; }
+  /* ---------- tables ---------- */
+  table.dashboard thead th:first-child { background: color-mix(in srgb, var(--sec) 85%, #000); color: #fff; }
+  table.dashboard tbody tr:nth-child(even) td { background: #f8fafc; }
+  table.dashboard tbody td:first-child { background: color-mix(in srgb, var(--sec) 8%, #fff) !important; border-left: 4px solid var(--sec); color: var(--ink); }
+  table.dashboard .winner { background: #dcfce7 !important; color: #166534; }
+  table.compare thead th:first-child, table.compare thead th:not([class]) { background: color-mix(in srgb, var(--sec) 85%, #000); color: #fff; }
+  table.rank td { vertical-align: middle; }
+  table.rank thead th { background: color-mix(in srgb, var(--sec) 85%, #000); color: #fff; }
+  table.rank tbody td:first-child { background: #fff !important; border-left: 0; font-weight: 700; text-align: center; }
+  table.rank thead th:first-child, table.rank tbody td:first-child { width: 40px; min-width: 0 !important; }
+  table.rank td:nth-child(2), table.rank th:nth-child(2) { text-align: left; }
+  .sub-h { margin-top: 30px; padding-bottom: 6px; border-bottom: 3px solid var(--sec); color: color-mix(in srgb, var(--sec) 70%, #000); }
+  .lead { margin: 6px 0 10px; color: #3f4856; font-size: .92rem; }
+  .src { font-size: .8rem; color: var(--muted); background: #fff; border: 1px dashed #c9ced8; border-radius: 8px; padding: 8px 12px; margin: 10px 0 0; line-height: 1.7; }
+  .src a { color: var(--sec); }
+  /* ---------- year strip, tiles, words ---------- */
+  .fresh { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 12px 0 4px; }
+  .fresh div { background: var(--cs); border: 1px solid var(--c); border-left: 6px solid var(--c); border-radius: 8px; padding: 8px 10px; font-size: .82rem; line-height: 1.4; }
+  .fresh strong { display: block; font-size: .95rem; color: var(--c); } .fresh strong span { font-weight: 500; font-size: .8rem; color: var(--ink); }
+  .old { color: #b45309; font-weight: 700; }
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+  .tile { background: var(--cs); border: 1px solid var(--c); border-top: 6px solid var(--c); border-radius: 10px; padding: 12px 14px; }
+  .t-label { font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; color: #3f4856; }
+  .t-who { margin-top: 6px; font-weight: 700; } .t-val { font-size: 1.6rem; font-weight: 800; color: var(--c); line-height: 1.2; }
+  .t-next { font-size: .78rem; color: #3f4856; margin-top: 4px; }
+  .words { background: #fdf4ff; border: 1px solid #e9d5ff; border-left: 6px solid #a855f7; border-radius: 10px; padding: 12px 16px; margin: 14px 0; font-size: .9rem; }
+  .words dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 8px 0 0; }
+  .words dt { font-weight: 700; color: #6b21a8; } .words dd { margin: 0; }
+  .callout { border-left-color: var(--sec); }
+  .callout.warn { background: #fffbeb; border-color: #fcd34d; border-left-color: #d97706; }
+  .takeaways { background: linear-gradient(135deg, #fef3c7 0%, #fce4f1 50%, #dbeafe 100%); }
+  details.more { margin: 14px 0; border: 1px solid color-mix(in srgb, var(--sec) 30%, #fff); border-left: 6px solid var(--sec); border-radius: 10px; padding: 0 16px; background: #fff; }
+  details.more > summary { font-weight: 700; padding: 12px 0; cursor: pointer; color: color-mix(in srgb, var(--sec) 75%, #000); }
+  .district-card { box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+  footer { background: linear-gradient(120deg, #1e3a8a, #0f766e); color: #fff; } footer p { color: #e8f1f6; }
+  @media (max-width: 700px) { .tool select { width: 100%; } table.compare { display: block; overflow-x: auto; max-width: 100%; } .bar-row { grid-template-columns: 1fr; } .bar-note { grid-column: 1; }
+    .fresh { grid-template-columns: repeat(2, 1fr); } .tiles { grid-template-columns: 1fr; } .tool { padding: 14px; } .tool input[type=range] { width: 100%; } .words dl { grid-template-columns: 1fr; } .words dd { margin-bottom: 6px; } }
+
+  /* ---------- scenarios and usability ---------- */
+  html { scroll-padding-top: 64px; } body { font-size: 16px; }
+  section { scroll-margin-top: 64px; }
+  a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+  .start { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 4px 0 18px; }
+  .start a { display: block; text-decoration: none; background: #fff; border: 2px solid var(--sec); border-radius: 12px; padding: 12px 14px; color: var(--ink); box-shadow: 0 2px 6px rgba(0,0,0,.05); }
+  .start a strong { display: block; color: var(--sec); font-size: 1.02rem; } .start a span { font-size: .85rem; color: #3f4856; }
+  .start a:hover { background: color-mix(in srgb, var(--sec) 10%, #fff); }
+  .stepper { display: flex; align-items: center; gap: 8px; }
+  .stepper button { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--sec); background: #fff; color: var(--sec); font-size: 1.3rem; font-weight: 700; line-height: 1; cursor: pointer; flex: 0 0 auto; }
+  .stepper button:hover { background: var(--sec); color: #fff; }
+  .tool input[type=range] { height: 32px; }
+  .tool select { min-height: 44px; } .lg { min-height: 38px; padding: 6px 12px; }
+  .presets { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+  .presets button { font: inherit; font-size: .88rem; font-weight: 600; min-height: 42px; padding: 8px 14px; border-radius: 999px; border: 2px solid color-mix(in srgb, var(--sec) 45%, #fff); background: #fff; color: color-mix(in srgb, var(--sec) 80%, #000); cursor: pointer; text-align: left; }
+  .presets button:hover { background: color-mix(in srgb, var(--sec) 12%, #fff); } .presets button.on { background: var(--sec); color: #fff; border-color: var(--sec); }
+  .sc-row { background: var(--cs); border: 1px solid var(--c); border-left: 6px solid var(--c); border-radius: 10px; padding: 10px 12px; margin-top: 8px; }
+  .sc-head { margin-bottom: 4px; } .sc-rank { display: inline-block; min-width: 26px; height: 26px; line-height: 26px; text-align: center; border-radius: 50%; background: var(--c); color: #fff; font-weight: 700; font-size: .85rem; margin-right: 6px; }
+  .sc-math { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: .86rem; margin-top: 4px; font-variant-numeric: tabular-nums; } .sc-math .sc-com { color: #3f4856; }
+  .sc-row .bar-note { margin-top: 2px; }
+  details.more > summary, details.years > summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; }
+  details.more > summary::-webkit-details-marker, details.years > summary::-webkit-details-marker { display: none; }
+  details.more > summary::after, details.years > summary::after { content: "Open ▾"; font-size: .8rem; font-weight: 700; color: #fff; background: var(--sec); border-radius: 999px; padding: 4px 12px; white-space: nowrap; }
+  details.more[open] > summary::after, details.years[open] > summary::after { content: "Close ▴"; }
+  details.years { --sec: #475569; border: 1px solid #cbd5e1; border-radius: 10px; padding: 0 14px; background: #fff; margin: 0 0 6px; } details.years > summary { font-weight: 700; cursor: pointer; padding: 6px 0; }
+  .dashboard-wrap { position: relative; }
+  table.dashboard thead th:first-child, table.dashboard tbody td:first-child { position: sticky; left: 0; z-index: 2; }
+  table.dashboard thead th:first-child { z-index: 3; }
+  #to-top { position: fixed; right: 14px; bottom: 14px; width: 48px; height: 48px; border-radius: 50%; border: 0; background: #1e3a8a; color: #fff; font-size: 1.3rem; cursor: pointer; box-shadow: 0 3px 10px rgba(0,0,0,.3); opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 50; }
+  #to-top.show { opacity: 1; pointer-events: auto; }
+  nav.toc a { min-height: 36px; display: inline-flex; align-items: center; }
+  @media (max-width: 700px) { .start { grid-template-columns: 1fr 1fr; } header.hero { padding-top: 22px; padding-bottom: 18px; } header.hero h1 { font-size: 1.35rem; }
+    table.dashboard thead th:first-child, table.dashboard tbody td:first-child { min-width: 0 !important; width: 124px !important; max-width: 124px; white-space: normal; font-size: .8rem; box-shadow: 2px 0 4px rgba(0,0,0,.08); }
+    .presets button { flex: 1 1 100%; } }
+  @media print { nav.toc, #to-top, .presets, .tool .controls { display: none !important; } details > *:not(summary) { display: block !important; } }
+
+  table.dashboard { overflow: visible !important; }
+  @media (max-width: 1100px) { table.dashboard td[data-d]::before { content: attr(data-nm); display: block; font-size: .84rem; font-weight: 700; color: var(--dc); opacity: .9; } }
+  @media (max-width: 700px) { .dashboard-wrap { padding-left: 0 !important; padding-right: 0 !important; } }
+  .beta { display: inline-block; font-style: normal; font-size: .7rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; background: #f59e0b; color: #1f2937; border-radius: 999px; padding: 2px 10px; vertical-align: middle; }
+
+  /* ---------- groups and folded sections ---------- */
+  .group { margin-top: 56px; padding: 16px 18px; border-radius: 14px; background: var(--sec); color: #fff; scroll-margin-top: 64px; }
+  .group h2 { margin: 0; font-size: 1.7rem; line-height: 1.15; } .group p { margin: 2px 0 12px; }
+  .group + section { margin-top: 22px; }
+  .jump { display: flex; flex-wrap: wrap; gap: 8px; } .jump a { color: #fff; text-decoration: none; font-weight: 700; font-size: .88rem; border: 1px solid rgba(255,255,255,.65); border-radius: 999px; padding: 6px 13px; min-height: 36px; display: inline-flex; align-items: center; }
+  .jump a:hover { background: #fff; color: var(--sec); }
+  details.fold > summary, details.district-card > summary { list-style: none; cursor: pointer; }
+  details.fold > summary::-webkit-details-marker, details.district-card > summary::-webkit-details-marker { display: none; }
+  details.fold > summary h2.section-title { margin-bottom: 0; position: relative; padding-right: 96px; } details.fold[open] > summary h2.section-title { margin-bottom: 16px; }
+  details.fold > summary h2.section-title::after { content: "Open ▾"; position: absolute; right: 14px; top: 14px; font-size: .8rem; font-weight: 700; color: #fff; background: var(--sec); border-radius: 999px; padding: 4px 12px; }
+  details.fold[open] > summary h2.section-title::after { content: "Close ▴"; }
+  .card-grid { align-items: start; }
+  details.district-card > summary { position: relative; padding-right: 34px; } details.district-card > summary h3 { margin-bottom: 2px; }
+  details.district-card > summary::after { content: "▾"; position: absolute; right: 4px; top: 8px; font-size: 1.3rem; line-height: 1; color: #3f4856; } details.district-card[open] > summary::after { content: "▴"; }
+  .card-line { font-size: .88rem; color: #3f4856; }
+  .lv { width: 100%; border-collapse: collapse; background: #fff; font-variant-numeric: tabular-nums; } .lv th, .lv td { text-align: right; padding: 9px 8px; border-bottom: 1px solid #e5e8ee; } .lv th:first-child, .lv td:first-child { text-align: left; }
+  .lv thead th { font-size: .85rem; background: color-mix(in srgb, var(--sec) 85%, #000); color: #fff; } .lv td b { display: block; } .lv td small, .lv th small { font-size: .78rem; color: #3f4856; font-weight: 500; }
+  .lv tbody th { font-weight: 700; border-left: 6px solid var(--dc); } .lv tbody th small { display: block; } .lv td.on { background: color-mix(in srgb, var(--sec) 9%, #fff); } .lv td.first b { color: #166534; }
+  .say { display: grid; gap: 10px; margin-top: 16px; } .say div { background: #fff; border: 1px solid #d5dbe6; border-radius: 10px; padding: 12px 14px; line-height: 1.5; } .say strong { display: block; }
+  @media (max-width: 700px) { nav.toc .wrap { gap: 5px; } nav.toc a { padding: 5px 9px; font-size: .84rem; } .lv th, .lv td { padding: 8px 5px; font-size: .84rem; } .lv td small, .lv th small { font-size: .75rem; } }
+
+  @media (max-width: 700px) { .lv th, .lv td { padding: 8px 3px; font-size: .78rem; } .lv thead th { font-size: .78rem; } .lv tbody th { border-left-width: 4px; padding-left: 6px; } #lv-table { margin: 0 -6px; }
+    .card-grid { gap: 10px; } details.district-card { padding: 12px 14px; margin: 0; } details.district-card > summary h3 { font-size: 1rem; } }
+
+  /* ---------- plan cards and use levels ---------- */
+  .seg { display: flex; gap: 6px; margin: 4px 0 12px; } .seg button { flex: 1; min-height: 44px; padding: 8px 6px; font: inherit; font-size: .9rem; font-weight: 700; color: var(--sec); background: #fff; border: 2px solid var(--sec); border-radius: 10px; cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--sec); color: #fff; } .seg button:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; } @media (min-width: 701px) { .seg { max-width: 560px; } }
+  .pc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; } .pc { background: #fff; border: 1px solid #d5dbe6; border-left: 7px solid var(--dc); border-radius: 12px; padding: 11px 13px; } .pc h4 { margin: 0 0 8px; font-size: 1rem; } .pc h4 span { font-weight: 500; color: #3f4856; }
+  .pc dl { display: grid; grid-template-columns: 1fr .85fr 1.15fr; gap: 8px; margin: 0; } .pc dt { font-size: .75rem; color: #3f4856; line-height: 1.25; } .pc dd { margin: 2px 0 0; } .pc dd b { display: block; font-size: 1.12rem; font-variant-numeric: tabular-nums; } .pc dd small { display: block; font-size: .75rem; color: #3f4856; line-height: 1.25; } .pc p { margin: 7px 0 0; font-size: .84rem; }
+  .ul { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 12px; } .ul-top { display: flex; justify-content: space-between; gap: 10px; font-size: .93rem; line-height: 1.3; } .ul-top > b { font-variant-numeric: tabular-nums; }
+  .ul-bar { display: flex; height: 14px; margin: 4px 0 2px; border-radius: 4px; overflow: hidden; background: #eef1f6; } .ul-bar i { background: var(--dc); } .ul-bar em { background: var(--dc); opacity: .42; } .ul small { color: #3f4856; font-size: .78rem; }
+  @media (max-width: 700px) { .pc-grid { grid-template-columns: 1fr; gap: 9px; } }
+
+  /* ---------- Quick Compare picker and Pay per Day ---------- */
+  .qc-pick { display: flex; flex-wrap: wrap; gap: 7px; } .qc-pick button { font: inherit; font-size: .88rem; font-weight: 700; min-height: 42px; padding: 6px 13px; border-radius: 999px; border: 2px solid var(--dc); color: var(--dc); background: #fff; cursor: pointer; } .qc-pick button[aria-pressed="true"] { background: var(--dc); color: #fff; } .qc-pick button[aria-pressed="true"]::before { content: "✓ "; } .qc-pick button:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+  #qc-note { margin: 8px 0 0; min-height: 0; } #qc-note:empty { display: none; }
+  table.qc { width: 100%; table-layout: fixed; border-collapse: collapse; margin-top: 12px; background: #fff; } .qc thead th { background: var(--dc); color: #fff; padding: 9px 6px; font-size: .92rem; border-right: 2px solid #fff; } .qc .q th { text-align: left; background: color-mix(in srgb, var(--sec) 10%, #fff); padding: 6px 9px; font-size: .84rem; } .qc .q small { font-weight: 500; color: #3f4856; }
+  .qc td { vertical-align: top; text-align: center; padding: 8px 6px; border-right: 1px solid #e5e8ee; font-weight: 700; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; } .qc td:last-child { border-right: 0; } .qc td small { font-weight: 500; font-size: .76rem; color: #3f4856; line-height: 1.3; display: inline-block; } .qc td .perk { text-align: left; font-size: .78rem; font-weight: 500; line-height: 1.35; } .qc td.best { background: #dcfce7; color: #166534; } .qc td.best::before { content: "★ "; }
+  .lv b.up { color: #166534; } .lv b.down { color: #9a3412; }
+  @media (max-width: 700px) { .qc td { font-size: .9rem; padding: 7px 4px; overflow-wrap: break-word; } .qc td .perk { font-size: .74rem; } }
+
+  .cost { display: inline-flex; align-items: center; border: 2px solid color-mix(in srgb, var(--sec) 45%, #fff); border-radius: 10px; background: #fff; padding-left: 12px; } .cost i { font-style: normal; font-weight: 800; color: #3f4856; } .cost input { border: 0; background: transparent; font: inherit; font-size: 1.05rem; font-weight: 700; width: 116px; min-height: 42px; padding: 6px 8px; } .cost input:focus { outline: none; } .cost:focus-within { outline: 3px solid #f59e0b; outline-offset: 2px; }
+  .dg .on b { color: var(--sec); }
+  @media (max-width: 700px) { .dg th, .dg td { padding: 9px 2px; } .dg thead th { font-size: .73rem; line-height: 1.25; vertical-align: bottom; } }
+
+  /* ---------- My Choices and Questions to Ask ---------- */
+  .mine { background: #1e293b; color: #fff; } .mine > summary { list-style: none; cursor: pointer; max-width: 1200px; margin: 0 auto; padding: 8px 32px; min-height: 40px; display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: .92rem; } .mine > summary::-webkit-details-marker { display: none; } .mine > summary::after { content: "Change ▾"; margin-left: auto; font-weight: 700; font-size: .8rem; background: #f59e0b; color: #1f2937; border-radius: 999px; padding: 4px 12px; white-space: nowrap; } .mine:not(.set) > summary::after { content: "Set ▾"; } .mine[open] > summary::after { content: "Close ▴"; } .mine .ml { color: #fcd34d; font-weight: 800; white-space: nowrap; }
+  .mbox { max-width: 1200px; margin: 0 auto; padding: 6px 32px 16px; display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: flex-end; max-height: 74vh; overflow: auto; } .mbox label { display: block; font-size: .8rem; font-weight: 700; margin-bottom: 4px; } .mbox select, .mbox input { font: inherit; min-height: 44px; border: 2px solid #94a3b8; border-radius: 10px; padding: 6px 10px; background: #fff; color: #1d2330; max-width: 100%; } .mbox input { width: 72px; text-align: center; } .mbox .stepper button { background: #fff; color: #1e293b; } .mbox p { flex-basis: 100%; margin: 0; font-size: .84rem; color: #dbe3ef; }
+  .mbtn { display: flex; gap: 10px; } .mbtn button { font: inherit; font-weight: 800; min-height: 44px; padding: 8px 18px; border-radius: 10px; border: 0; background: #f59e0b; color: #1f2937; cursor: pointer; } #mc-clear { background: transparent; color: #fff; border: 2px solid #94a3b8; } #mc-clear[hidden] { display: none; }
+  .mine :focus-visible { outline: 3px solid #fcd34d; outline-offset: 2px; } @media (max-width: 700px) { .mine > summary { padding: 6px 16px; font-size: .84rem; } .mbox { padding: 6px 16px 14px; } .mbox > div { max-width: 100%; } } @media print { .mine, .cp, .cpall { display: none !important; } }
+  .qc .you th { background: #fef3c7; } .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .askd { background: #fff; border: 1px solid #d5dbe6; border-left: 7px solid var(--dc); border-radius: 12px; margin-bottom: 9px; } .askd > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px; padding: 12px 14px; min-height: 46px; } .askd > summary::-webkit-details-marker { display: none; } .askd > summary b { font-size: 1.05rem; } .askd > summary span { color: #3f4856; font-size: .86rem; } .askd > summary::after { content: "▾"; margin-left: auto; font-size: 1.3rem; } .askd[open] > summary::after { content: "▴"; }
+  .askd ol { margin: 0; padding: 0 14px 6px 36px; } .askd li { margin-bottom: 14px; line-height: 1.45; } .askd .f { color: #3f4856; font-size: .92rem; } .askd .q { display: flex; gap: 10px; align-items: flex-start; margin-top: 6px; background: color-mix(in srgb, var(--dc) 9%, #fff); border-radius: 10px; padding: 10px 12px; } .askd .q p { margin: 0; flex: 1; font-weight: 700; }
+  .askd button { font: inherit; font-size: .84rem; font-weight: 700; min-height: 38px; padding: 6px 13px; border-radius: 999px; border: 2px solid var(--dc); color: var(--dc); background: #fff; cursor: pointer; } .askd .cpall { margin: 0 14px 14px; background: var(--dc); color: #fff; } .askd button:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+  #mc-now { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  nav.toc details.mine { margin: 0; border: 0; border-radius: 0; padding: 0; background: #1e293b; } nav.toc .mine > summary, nav.toc .mine > summary:hover, #mc-now { color: #fff !important; } nav.toc .mine > summary .ml { color: #fcd34d; } .askd > summary, .askd > summary:hover { color: #1d2330; }
+  .mbtn { flex-wrap: wrap; } .mbtn a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; border-radius: 10px; border: 2px solid #94a3b8; color: #fff; font-weight: 800; text-decoration: none; } .mbtn a:hover { background: #fff; color: #1e293b; }
+  .prn { display: inline-flex; align-items: center; min-height: 44px; margin-top: 12px; padding: 8px 18px; border-radius: 999px; background: var(--sec); color: #fff !important; font-weight: 800; text-decoration: none; } @media print { .prn { display: none; } }
+
+/* ===== colour: bus yellow, sign green, black, white. District colours are only for districts. ===== */
+:root{--y:#ffc20e;--hl:#ffe58a;--g:#00543c;--rule:#b9bdb9;--acps:#0f6a99;--aps:#a84c00;--ink:#1c1c1c;--muted:#4d4d4d;--line:#d3d6d3}
+body{background:#fff!important;color:#1c1c1c}
+header.hero,.hero{background:var(--y)!important;color:#000!important;position:relative} .hero:before{display:none!important}
+.hero:after{content:""!important;display:block!important;position:absolute!important;left:0!important;right:0;bottom:9px!important;width:auto!important;height:3px!important;background:#000!important;filter:none!important;opacity:1!important} .hero{border-bottom:3px solid #000}
+header.hero p,header.hero .meta,.hero p,.hero p.lead,.hero h1,.hero h1 em,.kicker{color:#000!important;opacity:1}
+.strip{display:none!important}
+.hero .crumbs a,.region a,.region span{color:#000!important;background:none!important;border-color:#000!important} .region a.on{background:#000!important;color:#fff!important}
+h2.section-title{background:none!important;color:#000!important} h2.section-title .sub{color:#3b3b3b!important}
+.group{background:none!important;color:#000!important} .jump a{color:var(--g)!important} .tool{background:#fff!important}
+.sub-h{color:#000!important} .tool label{color:#000!important}
+.takeaways,.know,.words,.none{background:#fff!important} .words dt{color:#000!important} .callout.warn{background:#fff6d0!important}
+.mine,nav.toc details.mine{background:var(--g)!important} .mine>summary:after,.mbtn button{background:var(--y)!important;color:#000!important} nav.toc .mine>summary .ml,.mine .ml{color:var(--y)!important} #mc-clear{background:none!important;color:#fff!important}
+.tick{background:var(--g)!important;border-bottom:0!important} .tick .lab{background:none!important;color:var(--y)!important} .tick .all{color:var(--g)!important}
+footer{background:#000!important;color:#fff!important} footer p,footer a{color:#fff!important}
+.winner,table.dashboard .winner,.qc td.best,.cmp td.best{background:var(--hl)!important;color:#000!important} .qc .you th{background:var(--y)!important} .lv td.first b{color:#000!important;background:var(--hl);box-shadow:-4px 0 0 var(--hl),4px 0 0 var(--hl)} .lv td.on{background:#f1f4f1!important}
+.beta{background:var(--y)!important;color:#000!important} .star{color:#000!important}
+#to-top,#go{background:var(--g)!important;color:#fff!important} .t5card,.next a{background:#fff!important;color:#000!important} .band{background:var(--hl)!important;color:#000!important} .band p,.band h2{color:#000!important}
+
+/* ===== lettering ===== */
+@font-face{font-family:"Overpass";src:url("fonts/overpass.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Public Sans";src:url("fonts/public-sans.woff2") format("woff2");font-weight:100 900;font-display:swap}
+body{font-family:"Public Sans",system-ui,sans-serif!important;font-size:17px;line-height:1.5} button,input,select{font-family:inherit}
+h1,h2,h3,h4,.pc dd b,.ul-top>b,.bar-val,.val,.stat b,.cmp td b,.t5card .v,.rank,.lv td b,.qc td,table.dashboard tbody td,.btn,.go3 b,.sc-head{font-family:"Overpass","Public Sans",system-ui,sans-serif}
+header.hero h1,.hero h1{font-size:clamp(2.35rem,6.2vw,4.6rem)!important;font-weight:900!important;line-height:.98!important;letter-spacing:-.025em!important;margin:14px 0 14px!important;max-width:17ch}
+header.hero p,.hero p.lead{font-size:1.12rem!important;max-width:60ch!important}
+h2.section-title{font-size:clamp(1.75rem,3.6vw,2.5rem)!important;font-weight:800!important;line-height:1.05!important;letter-spacing:-.018em} h2.section-title .sub{font-family:"Public Sans",sans-serif;font-size:1rem!important;line-height:1.45;letter-spacing:0;margin-top:6px!important;max-width:68ch}
+.group h2{font-size:clamp(2.6rem,7vw,4.4rem)!important;font-weight:900!important;letter-spacing:-.03em;line-height:.95!important} .group p{font-size:1.05rem}
+h2.big,h2.sec{font-size:clamp(2rem,4.6vw,3.1rem)!important;font-weight:900!important;letter-spacing:-.025em!important;line-height:1!important}
+.sub-h{font-size:1.25rem!important;font-weight:800!important} .lead,.how,.callout,.note{font-size:1rem!important;max-width:75ch} .src{font-size:.86rem!important}
+.kicker,.t5card .k,.tool label,.t-label,.beta,.district-card h4.card-subhead,.district-card .tag,.stack-label{text-transform:none!important;letter-spacing:0!important} .kicker,.t5card .k{display:none!important}
+.tool label{font-size:.95rem!important;font-weight:700} .district-card h4.card-subhead{font-size:1rem!important;color:#000!important} .bar-note{font-size:.84rem!important} .bar-sub{font-size:.9rem!important} .pc dt,.pc dd small,.ul small,.lv td small,.lv th small{font-size:.82rem!important}
+.dtag{letter-spacing:0!important;font-family:"Overpass",sans-serif;font-weight:800} header.hero .meta{display:none}
+
+/* ===== shapes: lines and space instead of boxes ===== */
+*,*:before,*:after{border-radius:0!important} .tool,.start a,.district-card,.pc,.askd,.panel,.list,.set,.paper,.job,.t5card,.stat,.fcard,.next a,.dp a,table.dashboard,nav.toc,.bar-fill,.sbar{box-shadow:none!important} a,button,.t5card,.fcard,.next a,.btn{transition:none!important} .t5card:hover,.fcard:hover,.next a:hover,.dp a:hover,.btn:hover,.go3 a:hover{transform:none!important}
+/* main buttons look like a road sign: green, white line just inside the edge */
+.btn,.apply,#go,.prn,.mbtn button#mc-go,.askd .cpall{border:0!important;border-radius:9px!important;background:var(--g)!important;color:#fff!important;box-shadow:inset 0 0 0 3px var(--g),inset 0 0 0 5px #fff!important;font-family:"Overpass",sans-serif;font-weight:800!important;font-size:1.06rem!important;padding:14px 22px 11px!important;min-height:52px;line-height:1.2;text-decoration:none} .btn:hover,.apply:hover,#go:hover,.prn:hover,.askd .cpall:hover{background:#000!important;box-shadow:inset 0 0 0 3px #000,inset 0 0 0 5px #fff!important;filter:none!important} .mbtn button#mc-go{background:var(--y)!important;color:#000!important;box-shadow:inset 0 0 0 3px var(--y),inset 0 0 0 5px #000!important}
+/* plain links */
+.region a,.hero .crumbs a{border:0!important;padding:4px 0!important;text-decoration:underline!important;text-underline-offset:4px;text-decoration-thickness:2px} .region{gap:6px 18px!important} .region a.on{background:none!important;color:#000!important;text-decoration:none!important;font-weight:800} .hero .crumbs{gap:18px!important;margin-bottom:12px!important}
+header.hero{padding:26px 0 44px!important} header.hero .wrap{padding:0 32px} .hero{padding-bottom:44px!important}
+nav.toc{border-bottom:0} nav.toc .wrap{gap:0 26px!important;padding-top:4px;padding-bottom:4px} nav.toc .wrap a{background:none!important;border:0!important;border-bottom:4px solid transparent!important;padding:6px 0 3px!important;color:#000!important;font-family:"Overpass",sans-serif;font-weight:800;font-size:1.05rem} nav.toc .wrap a:hover{border-bottom-color:var(--y)!important}
+.mine>summary:after{background:none!important;color:#fff!important;text-decoration:underline;text-underline-offset:3px;font-size:.92rem!important;padding:0!important}
+h2.section-title{border:0!important;border-top:5px solid #000!important;padding:12px 0 0!important} .group{border:0;padding:30px 0 0!important;margin-top:72px!important} .group+section h2.section-title{border-top-width:5px}
+.jump{gap:4px 22px!important} .jump a{border:0!important;padding:4px 0!important;text-decoration:underline!important;text-underline-offset:4px;font-size:1rem!important} .jump a:hover{background:none!important;color:#000!important}
+.start{border-top:1px solid var(--rule);gap:0 28px!important} .start a{border:0!important;border-bottom:1px solid var(--rule)!important;padding:12px 0!important;background:none!important} .start a strong{color:#000!important;font-family:"Overpass",sans-serif;font-size:1.12rem!important;line-height:1.2;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px;text-decoration-color:var(--g)}
+.tool{border:0!important;padding:8px 0 0!important}
+.tool select,.set select,.filt select,.filt input,.cost,.mbox select,.mbox input{border:2px solid #000!important;border-radius:4px!important;background-color:#fff}
+.seg{gap:0!important} .seg button{border:2px solid #000!important;margin-left:-2px;color:#000!important;background:#fff} .seg button:first-child{margin-left:0} .seg button[aria-pressed="true"]{background:#000!important;color:#fff!important}
+.stepper button{border:2px solid #000!important;color:#000!important;border-radius:4px!important} .stepper button:hover{background:var(--y)!important}
+.qc-pick button,.pk button{border:2px solid #000!important;color:#000!important;background:#fff!important;padding:7px 13px!important} .qc-pick button:after,.pk button:after{content:"";display:inline-block;width:11px;height:11px;background:var(--dc);margin-left:8px} .qc-pick button[aria-pressed="true"],.pk button[aria-pressed="true"]{background:var(--dc)!important;color:#fff!important;border-color:var(--dc)!important} .qc-pick button[aria-pressed="true"]:after,.pk button[aria-pressed="true"]:after{background:#fff}
+.presets button,.lg{border:1px solid #000!important;color:#000!important} .presets button.on{background:#000!important;color:#fff!important}
+details.more,details.years{border:0!important;border-top:1px solid var(--rule)!important;border-bottom:1px solid var(--rule)!important;padding:0!important;background:none!important;margin:18px 0!important} details.more+details.more{border-top:0!important;margin-top:-18px!important} details.more>summary,details.years>summary{color:#000!important;text-decoration:none}
+details.more>summary:after,details.years>summary:after,details.fold>summary h2.section-title:after{background:none!important;color:var(--g)!important;padding:0!important;font-family:"Public Sans",sans-serif;font-size:1rem!important;letter-spacing:0;text-decoration:underline;text-underline-offset:4px} details.fold>summary h2.section-title:after{right:0!important;top:18px!important}
+.callout,.know,.words,.takeaways,.none{border:0!important;border-top:1px solid var(--rule)!important;padding:14px 0!important} .callout.warn{border:0!important;padding:14px 16px!important}
+.say div{border:0!important;border-top:1px solid var(--rule)!important;padding:12px 0!important} .say{gap:0!important} .src{border:0!important;padding:0!important;background:none!important}
+/* district key: a square of the district's map colour */
+.lv tbody th{border-left:0!important;padding-left:0!important} .lv tbody th:before,.ul-top span b:before,.pc h4:before,.askd summary b:before,.district-card h3:before,.sc-head strong:before{content:"";display:inline-block;width:12px;height:12px;margin-right:8px;background:var(--dc,var(--c,#000));vertical-align:-1px} .askd:first-child summary b:before{display:none} .dot{width:12px!important;height:12px!important}
+.lv tbody th small{padding-left:20px} .lv thead th{background:none!important;color:#000!important;border-bottom:3px solid #000!important}
+.pc,.askd,.district-card,.sc-row,.tile,.fresh div{border:0!important;border-top:1px solid var(--rule)!important;background:none!important;padding:14px 0!important;margin:0!important} .pc-grid{gap:0 34px!important} .card-grid{gap:0 34px!important} .askd summary{padding:4px 0!important} .askd ol{padding-left:22px!important;padding-right:0!important} .askd .cpall{margin:4px 0 12px!important} .askd .cp{border:0!important;color:var(--g)!important;background:none!important;text-decoration:underline;text-underline-offset:3px;padding:2px 0!important;min-height:32px!important} .askd .q{background:#fff6d0!important}
+.district-card.acps{--dc:var(--acps)}.district-card.fcps{--dc:var(--fcps)}.district-card.aps{--dc:var(--aps)}.district-card.fccps{--dc:var(--fccps)}.district-card.lcps{--dc:var(--lcps)}.district-card.pwcs{--dc:var(--pwcs)}.district-card.mcps{--dc:var(--mcps)}.district-card.pgcps{--dc:var(--pgcps)} .district-card h3{display:block!important} .district-card .tag{background:none!important;color:#4d4d4d!important;padding:0 0 0 4px!important;font-size:.9rem!important;font-weight:500!important}
+.sc-rank{background:none!important;color:#000!important;font-size:1.2rem!important} table.dashboard,table.compare{border:0!important;border-top:3px solid #000!important} .prn{margin-top:18px!important}
+/* other pages */
+main.wrap{margin-top:26px!important} .list,.panel,.set{border:0!important;padding:0!important;background:none!important} .list{border-top:5px solid #000!important;padding-top:14px!important;margin-bottom:44px!important} .rank{background:none!important;color:#000!important;font-size:2.5rem!important;font-weight:900!important;width:auto!important;height:auto!important;justify-items:start!important;box-shadow:none!important;line-height:1} .row{border-color:var(--rule)!important} .bar{background:none!important;height:14px!important}
+.job{border:0!important;border-top:1px solid var(--rule)!important;background:none!important;padding:18px 0!important} .jobs{gap:0!important} .job .bit{background:none!important;padding:0!important;font-size:.95rem!important;font-weight:500} .job .bit:before{content:"";border-left:1px solid #777;margin-right:10px} .cnt button{background:none!important;color:var(--g)!important;text-decoration:underline;padding:0!important}
+.next a,.dp a{border-top:3px solid #000!important;padding:12px 0!important;background:none!important;color:#000!important} .dp a:before{content:"";display:inline-block;width:12px;height:12px;background:var(--dc);margin-right:8px} .paper{border:1px solid var(--rule)}
+#to-top{width:auto!important;height:auto!important;padding:12px 14px 9px!important;font-family:"Overpass",sans-serif;font-weight:800;font-size:.95rem!important;border-radius:6px!important}
+.tick .lab{padding:0!important;font-family:"Overpass",sans-serif;font-size:1.05rem!important} .tick button{border:0!important;text-decoration:underline;text-underline-offset:3px;min-width:0!important} .tick .all{background:none!important;color:#fff!important;text-decoration:underline!important;text-underline-offset:3px;padding:0!important}
+@media (max-width:700px){header.hero .wrap{padding:0 16px} nav.toc .wrap{gap:0 15px!important} nav.toc .wrap a{font-size:.98rem!important} .stepper button{width:44px;height:44px}}
+
+/* ===== words and small marks ===== */
+details.more>summary:after,details.years>summary:after,details.fold>summary h2.section-title:after{content:"Open"!important} details.more[open]>summary:after,details.years[open]>summary:after,details.fold[open]>summary h2.section-title:after{content:"Close"!important}
+.mine>summary:after{content:"Change"!important} .mine:not(.set)>summary:after{content:"Set"!important} .mine[open]>summary:after{content:"Close"!important}
+.askd>summary:after,details.district-card>summary:after{content:"Open"!important;font-size:1rem!important;color:var(--g)!important;text-decoration:underline;text-underline-offset:4px;font-weight:600} .askd[open]>summary:after,details.district-card[open]>summary:after{content:"Close"!important} details.district-card>summary{padding-right:64px!important} details.district-card>summary:after{top:4px!important;right:0!important}
+.homebar{display:flex;gap:18px;margin:0 0 4px} .homebar a{background:none!important;border:0!important;color:#000!important;padding:4px 0!important;font-weight:700;text-decoration:underline!important;text-underline-offset:4px;text-decoration-thickness:2px}
+.job .bit:before{display:none!important} .job .bit{color:#4d4d4d!important} .card-line{font-size:1rem!important} .lead,p.sub,.how,.det{color:#3b3b3b!important} .qc .q th{background:#f1f3f1!important} .seg button{min-height:48px}
+h1,h2{text-wrap:balance}
+table.dashboard thead th:first-child,table.compare thead th:first-child,table.compare thead th:not([class]),table.rank thead th{background:#fff!important;color:#000!important} table.dashboard tbody td:first-child{background:#fff!important;border-left:0!important;padding-left:0!important} table.dashboard tbody tr:nth-child(even) td{background:#fff} table.dashboard tbody tr:nth-child(even) td.winner{background:var(--hl)!important} table.dashboard thead th{border-bottom:0!important}
+th.acps-col{background:var(--acps)!important;color:#fff!important}th.fcps-col{background:var(--fcps)!important;color:#fff!important}th.aps-col{background:var(--aps)!important;color:#fff!important}th.fccps-col{background:var(--fccps)!important;color:#fff!important}th.lcps-col{background:var(--lcps)!important;color:#fff!important}th.pwcs-col{background:var(--pwcs)!important;color:#fff!important}th.mcps-col{background:var(--mcps)!important;color:#fff!important}th.pgcps-col{background:var(--pgcps)!important;color:#fff!important} table.dashboard thead th small,table.compare thead th small,table.dashboard thead th[class] *{color:#fff!important}
+@media (max-width:480px){.region span{display:none} .region a{font-size:1rem}}
+@media print{main.wrap{margin:0!important} .paper{border:0!important} .cmp thead th,.qs h3{color:#fff!important}}
+@media (max-width:700px){table.dashboard tbody td:first-child,table.dashboard thead th:first-child{padding-left:14px!important}}
+
+/* ===== short banner on inside pages, bigger small print, district squares ===== */
+.sq{display:inline-block;width:13px;height:13px;margin-right:8px;vertical-align:-1px;flex:none} .job .top .who{font-weight:800} .tick .who{font-weight:800}
+.hero:not(.home){padding:10px 0 22px!important} .hero:not(.home):after{bottom:6px!important} .hero:not(.home) h1{font-size:clamp(1.85rem,3.6vw,2.9rem)!important;margin:6px 0 2px!important;max-width:none!important;line-height:1.02!important} .hero:not(.home) p.lead,header.hero:not(.home) p.lead{margin:0!important;font-size:1.05rem!important;color:#000!important}
+.hero:not(.home) .wrap{display:flow-root} .hero:not(.home) .region{float:right;margin:0!important} .homebar,.hero .crumbs{margin:0!important;float:left;display:flex;flex-wrap:wrap;gap:2px 18px!important} .hero:not(.home) h1{clear:both}
+nav.toc .wrap a.on{border-bottom-color:var(--y)!important} section[data-first]{margin-top:6px!important}
+.more-here{margin:34px 0 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:12px 0} .more-here p{margin:0 0 4px;font-family:"Overpass",sans-serif;font-weight:800;font-size:1.1rem} nav.more-here .jump{margin:0}
+.kp{list-style:none;margin:0;padding:0} .kp>li{border-top:1px solid var(--rule);padding:12px 0} .kp .ul-top{display:flex;justify-content:space-between;gap:12px;font-size:1.1rem} .kp .ul-top>b{font-size:1.35rem;font-weight:900} .kp .ul-top span b:before{content:"";display:inline-block;width:12px;height:12px;margin-right:8px;background:var(--dc);vertical-align:-1px}
+.kp-bar{display:flex;height:20px;margin:4px 0 6px} .kp-bar i{display:block;height:100%;border-right:2px solid #fff} .kp-bar .k1{background:var(--dc)} .k2{background:#6d6d6d} .k3{background:#a3a3a3} .k4{background:#d2d2d2} .kp small{color:#3b3b3b;display:block}
+.kp-key{display:flex;flex-wrap:wrap;gap:4px 18px;margin:14px 0 8px;font-weight:600} .kp-key i{display:inline-block;width:14px;height:14px;margin-right:7px;vertical-align:-2px} .kp-key .k1{background:#000}
+.kpd{margin:2px 0 0} .kpd summary{cursor:pointer;color:var(--g);font-weight:600;font-size:.95rem;text-decoration:underline;text-underline-offset:3px;padding:6px 0;list-style:none} .kpd summary::-webkit-details-marker{display:none}
+.bar-note,.kp small,.ul small,.pc dt,.pc dd small,.lv td small,.lv th small,.sc-math,.src,.src *,.qc td small,.qc .q small,table.dashboard small,table.compare small,.tile .t-next,.val small,.det,.card-line,.tagline,.stat-row,.perk,.askd .q,.fresh div,.rk li small,.t5card .cap,.dp a small,.job .when{font-size:.95rem!important} table.dashboard td,table.compare td,table.dashboard th,table.compare th{font-size:.98rem} .pc>p,.pc h4 span{font-size:.98rem!important}
+#map .zb{fill:none;stroke:#000;stroke-width:3} #map .zf{fill:var(--hl);stroke:#000;stroke-width:4} #map .zl{stroke:#000;stroke-width:2.5;fill:none} #map text.z{fill:#000} #map g .d{vector-effect:non-scaling-stroke}
+.home .go3{grid-column:1} .home .mp{grid-row:2 / span 3!important} .home .grid{grid-template-rows:auto auto auto 1fr!important}
+@media (max-width:900px){.home .mp{grid-row:auto!important} .home .grid>.go3{order:0;margin:2px 0 14px!important} .home h1{order:-1}}
+@media (max-width:700px){.hero:not(.home){padding:6px 0 18px!important} .hero:not(.home) .region{float:none;clear:both;gap:2px 18px!important} .hero:not(.home) .region span{display:none} .homebar,.hero .crumbs{float:none!important;gap:0 15px!important} .homebar a,.hero .crumbs a,.region a{font-size:.95rem!important} .kp .ul-top{font-size:1.05rem} .lv td small,.lv th small{font-size:.88rem!important}}
+@media print{.more-here{display:none}}
+
+#map{max-height:min(760px,84vh)} .dtag{font-size:.92rem!important;padding:4px 9px 2px!important} .fresh{gap:0 28px}
+@media (max-width:1100px){table.dashboard tbody td:first-child{font-size:.95rem!important} table.dashboard tbody td:first-child small{font-size:.86rem!important}}
+@media (max-width:900px){#map{max-height:none}}
+
+@media (max-width:700px){details.fold>summary h2.section-title{padding-right:58px!important} .dg tbody th:before{width:10px!important;height:10px!important;margin-right:4px!important} .dg tbody th{font-size:.82rem!important}}
+ .homebar{margin:0 0 10px;display:flex;gap:8px;flex-wrap:wrap} .homebar a{color:#fff;text-decoration:none;font-weight:700;font-size:.9rem;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:6px 14px} .homebar a:hover{background:#fff;color:#1e3a8a} .region{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 18px;font-weight:700;font-size:.9rem} .region span{opacity:.9} .region a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:6px 14px} .region a:hover{background:rgba(255,255,255,.2)} .region a.on{background:#fff;color:#1e3a8a} </style>
+</head>
+<body>
+<header class="hero"><div class="wrap"><p class="homebar"><a href="index.html">Home</a><a href="index.html#top5">Top 5 lists</a><a href="jobs.html">Jobs</a></p><p class="region"><span>Show:</span><a href="sources.html" class="on" aria-current="page">All 8 districts</a><a href="sources-nova.html">Northern Virginia only</a></p><h1>Where the numbers come from</h1><p class="lead">The districts' own documents, and how each number was checked.</p></div></header>
+<nav class="toc" aria-label="Sections"><div class="wrap"><a href="pay.html">Pay</a><a href="health.html">Health</a><a href="districts.html">Districts</a><a href="living.html">Living Here</a><a href="sources.html" class="on" aria-current="page">Sources</a></div></nav>
+<main>
+<section id="sources" data-first style="--sec:#00543c">
+  <div class="plainsec">
+  <h3 class="sub-h" style="margin-top:14px">How each number was checked</h3>
+  <p class="lead">"Checked 3 ways" means the pay scale was read from the district PDF two different ways and then tested with math checks, such as daily rate times work days.</p>
+  <div class="dashboard-wrap"><table class="compare" style="min-width:640px"><thead><tr><th>District</th><th>Teacher pay</th><th>Health prices</th></tr></thead><tbody><tr><td class="label"><span class="dtag" style="background:var(--acps)">Alexandria</span></td><td>Checked 3 ways</td><td>Checked against the July 2026 rate sheet</td></tr><tr><td class="label"><span class="dtag" style="background:var(--fcps)">Fairfax</span></td><td>Read from the Fairfax scale page; matches</td><td>Checked: 20-paycheck and 10-paycheck charts agree</td></tr><tr><td class="label"><span class="dtag" style="background:var(--aps)">Arlington</span></td><td>Checked 3 ways</td><td>Checked against the Arlington 2027 Benefits Guide</td></tr><tr><td class="label"><span class="dtag" style="background:var(--fccps)">Falls Church</span></td><td>Read from the adopted 2026–27 scale PDF</td><td>Checked against the July 2026 – June 2027 rate sheet</td></tr><tr><td class="label"><span class="dtag" style="background:var(--lcps)">Loudoun</span></td><td>Checked 3 ways</td><td>Checked against the 2027 rate sheet</td></tr><tr><td class="label"><span class="dtag" style="background:var(--pwcs)">Prince William</span></td><td>Every number found in the district scale</td><td>Checked against the 2026–27 Benefits Guide</td></tr><tr><td class="label"><span class="dtag" style="background:var(--mcps)">Montgomery</span></td><td>Checked 3 ways</td><td>Checked against the 2027 rate sheet</td></tr><tr><td class="label"><span class="dtag" style="background:var(--pgcps)">Prince George's</span></td><td>Checked 3 ways</td><td>Checked against the 2027 rate chart</td></tr></tbody></table></div>
+  <div class="callout warn" style="margin-top:18px"><strong>Older or unchecked numbers:</strong>
+    <ul style="margin:8px 0 0 18px; padding:0;">
+      <li><strong>Arlington:</strong> the 2027 guide lists what you pay but not what the district pays, so the district share is blank.</li>
+      <li><strong>Arlington, Falls Church and Loudoun pay at 5 and 10 years:</strong> estimates. Arlington and Loudoun say steps do not equal years, and the Falls Church scale does not give a rule.</li>
+    </ul>
+  </div>
+  <h3 style="margin-top:18px"><i class="sq" style="background:var(--acps)"></i> Alexandria City Public Schools</h3><ul class="source-list"><li><a href="https://resources.finalsite.net/images/v1784751462/acpsk12vaus/nmhh8acz9ewglrpuxged/FY27TeacherSalaryScales.pdf" target="_blank" rel="noopener">2026–27 Teacher Salary Scales (dated 7/13/26)</a></li><li><a href="https://resources.finalsite.net/images/v1784751503/acpsk12vaus/soyknvdwthyttslxtwyo/FY27AdministratorsSalaryScales_Updated_62426.pdf" target="_blank" rel="noopener">2026–27 Administrator Salary Scale</a></li><li><a href="https://www.acps.k12.va.us/departments/human-resources/compensation-salaries" target="_blank" rel="noopener">Compensation and salaries page</a></li><li><a href="https://www.acps.k12.va.us/departments/human-resources/benefits" target="_blank" rel="noopener">Benefits page (2026–27 health rates and enrollment guide)</a></li><li><a href="https://resources.finalsite.net/images/v1656386359/acpsk12vaus/tpnpzcwg4dtggble9j6c/leave-accrual-reference-guide.pdf" target="_blank" rel="noopener">Leave quick reference guide</a></li></ul><h3 style="margin-top:18px"><i class="sq" style="background:var(--fcps)"></i> Fairfax County Public Schools</h3><ul class="source-list"><li><a href="https://www.fcps.edu/salary-and-benefits/salary-scales/fy27" target="_blank" rel="noopener">2026–27 salary scales (teacher and school-based administrator)</a></li><li><a href="https://www.fcps.edu/sites/default/files/media/pdf/employee-benefits-premiums.pdf" target="_blank" rel="noopener">2027 medical and dental premium chart</a></li><li><a href="https://www.fcps.edu/about-fcps/employees/salary-and-benefits/benefits-package/time-away-work" target="_blank" rel="noopener">Time away from work</a></li><li><a href="https://www.carefirst.com/fcps/attachments/fcps-bc-adv-benefit-summary-cst2977.pdf" target="_blank" rel="noopener">2027 CareFirst plan summary</a></li><li><a href="https://myhealth.kaiserpermanente.org/fcps/wp-content/uploads/sites/3/2026/11/2027-FCPS-Plan-Changes-Flyer.pdf" target="_blank" rel="noopener">2027 Kaiser plan changes</a></li></ul><h3 style="margin-top:18px"><i class="sq" style="background:var(--aps)"></i> Arlington Public Schools</h3><ul class="source-list"><li><a href="https://www.apsva.us/wp-content/uploads/sites/57/2026/11/Pay-Plan-26-27-combined.pdf" target="_blank" rel="noopener">Pay Plan 2026–27</a></li><li><a href="https://myhealth.kaiserpermanente.org/apsva/" target="_blank" rel="noopener">2027 Benefits Guide (a staff document; this link is the public Kaiser page for Arlington)</a></li><li><a href="https://www.apsva.us/wp-content/uploads/sites/57/2025/11/Appendix-R.-Employee-FT-and-PT-Dental-and-Vision-Plan-Rates-and-Contributions-1-1-26.pdf" target="_blank" rel="noopener">2026 dental and vision premiums (Appendix R)</a></li><li><a href="https://www.apsva.us/wp-content/uploads/sites/57/2025/10/APS-Medical-and-Rx-Benefit-Designs.pdf" target="_blank" rel="noopener">Medical plan designs</a></li></ul><h3 style="margin-top:18px"><i class="sq" style="background:var(--fccps)"></i> Falls Church City Public Schools</h3><ul class="source-list"><li><a href="https://www.fccps.org/page/salary-scales" target="_blank" rel="noopener">Salary scales page (2026–27 adopted teacher and leadership scales)</a></li><li><a href="https://www.fccps.org/page/benefits-overview-rates" target="_blank" rel="noopener">Benefits overview and rates (July 2026 – June 2027)</a></li><li><a href="https://drive.google.com/file/d/1rCb9If1SiEgLs8Ra92HDIjoz3TTmc5k4/view" target="_blank" rel="noopener">Health insurance rate sheet, July 2026 – June 2027</a></li></ul><h3 style="margin-top:18px"><i class="sq" style="background:var(--lcps)"></i> Loudoun County Public Schools</h3><ul class="source-list"><li><a href="https://aptg.co/DnpDq9" target="_blank" rel="noopener">2026–27 Teacher Salary Scale A (200 days)</a></li><li><a href="https://aptg.co/5RZkf8" target="_blank" rel="noopener">2026–27 Scale B.3 (administrators)</a></li><li><a href="https://aptg.co/GsmtRn" target="_blank" rel="noopener">2026–27 Calendars and Compensation Resource Guide</a></li><li><a href="https://www.lcps.org/o/hr/page/classification-compensation" target="_blank" rel="noopener">Classification and compensation page</a></li><li><a href="https://aptg.co/Bx3q9V" target="_blank" rel="noopener">2027 health insurance rates</a></li><li><a href="https://aptg.co/b9qDtM" target="_blank" rel="noopener">2027 plan comparison sheet (deductibles and limits)</a></li><li><a href="https://www.lcps.org/o/hr/page/open-enrollment" target="_blank" rel="noopener">2027 benefits open enrollment page</a></li></ul><h3 style="margin-top:18px"><i class="sq" style="background:var(--pwcs)"></i> Prince William County Public Schools</h3><ul class="source-list"><li><a href="https://www.pwcs.edu/userfiles/servers/server_340140/file/school-board/exhibit-a-salary-scales-for-grade-12-for-fiscal-years-2026-and-2027.pdf" target="_blank" rel="noopener">Teacher salary scales for 2025–26 and 2026–27 (Exhibit A)</a></li><li><a href="https://www.pwcs.edu/about/departments/talent_acquisition/compensation/salary_scale_information" target="_blank" rel="noopener">Salary scale information (teacher and Managers scales)</a></li><li><a href="https://www.pwcs.edu/userfiles/servers/server_340140/file/human-resources/benefits/general-benefits-info/2026-27_benefits_guide.pdf" target="_blank" rel="noopener">2026–27 Benefits Guide (premiums and plan details)</a></li></ul><h3 style="margin-top:18px"><i class="sq" style="background:var(--mcps)"></i> Montgomery County Public Schools</h3><ul class="source-list"><li><a href="https://www.montgomeryschoolsmd.org/siteassets/district/departments/ersc/employees/pay/schedules/fy27_mcea_10-month_salary_schedules_eff_7.1.26.pdf" target="_blank" rel="noopener">2026–27 teacher salary schedule (10-month)</a></li><li><a href="https://www.montgomeryschoolsmd.org/siteassets/district/departments/ersc/employees/pay/schedules/salary_schedule_current.pdf" target="_blank" rel="noopener">2026–27 salary schedules, all groups</a></li><li><a href="https://www.montgomeryschoolsmd.org/siteassets/district/departments/ersc/employees/benefits/employee_benefit_rates_2027.pdf" target="_blank" rel="noopener">2027 health plan rates</a></li><li><a href="https://www.montgomeryschoolsmd.org/siteassets/district/departments/ersc/employees/benefits/employee_benefit_summary_2027.pdf" target="_blank" rel="noopener">2027 Employee Benefit Summary</a></li></ul><h3 style="margin-top:18px"><i class="sq" style="background:var(--pgcps)"></i> Prince George&#x27;s County Public Schools</h3><ul class="source-list"><li><a href="https://www.pgcps.org/globalassets/offices/human-resources/docs---human-resources-operation-and-staffing/employee-and-labor-relations/pay-tables/fy-27-pgcea-tables-abc-eff-7.1.2026.pdf" target="_blank" rel="noopener">2026–27 teacher salary Tables A, B and C</a></li><li><a href="https://www.pgcps.org/globalassets/offices/human-resources/docs---human-resources-operation-and-staffing/employee-and-labor-relations/pay-tables/fy-27-asasp-unit-ii-eff-7.1.2026.pdf" target="_blank" rel="noopener">2026–27 administrator pay table (ASASP Unit II)</a></li><li><a href="https://www.pgcps.org/globalassets/offices/benefits/docs---benefits/pgcps-2027-oe-decision-guideactive-employees.pdf" target="_blank" rel="noopener">2027 Employee Benefits Decision Guide</a></li><li><a href="https://www.pgcps.org/globalassets/offices/benefits/docs---benefits/pgcps-kaiser-2026-2027-benefit-comparison.pdf" target="_blank" rel="noopener">Kaiser HMO changes for 2027</a></li><li><a href="https://www.pgcps.org/globalassets/offices/benefits/docs---benefits/pgcps-2027-active-rate-chart.pdf" target="_blank" rel="noopener">2027 rates for active employees</a></li></ul><h3 style="margin-top:18px">Retirement systems</h3><ul class="source-list"><li><a href="https://www.varetire.org/retirement-plans/hybrid/" target="_blank" rel="noopener">Virginia Retirement System hybrid plan</a></li><li><a href="https://sra.maryland.gov/" target="_blank" rel="noopener">Maryland State Retirement and Pension System</a></li></ul>
+<details id="which-year" class="years"><summary>Which year each number is from</summary>
+  <p class="lead">Orange means an older year.</p>
+  <div class="fresh"><div style="--c:var(--acps);--cs:var(--acps-soft)"><strong>Alexandria</strong>Pay: <span>2026–27</span><br>Health: <span>July 2026 – June 2027</span></div><div style="--c:var(--fcps);--cs:var(--fcps-soft)"><strong>Fairfax</strong>Pay: <span>2026–27</span><br>Health: <span>2027</span></div><div style="--c:var(--aps);--cs:var(--aps-soft)"><strong>Arlington</strong>Pay: <span>2026–27</span><br>Health: <span>2027</span></div><div style="--c:var(--fccps);--cs:var(--fccps-soft)"><strong>Falls Church</strong>Pay: <span>2026–27</span><br>Health: <span>July 2026 – June 2027</span></div><div style="--c:var(--lcps);--cs:var(--lcps-soft)"><strong>Loudoun</strong>Pay: <span>2026–27</span><br>Health: <span>2027</span></div><div style="--c:var(--pwcs);--cs:var(--pwcs-soft)"><strong>Prince William</strong>Pay: <span>2026–27</span><br>Health: <span>July 2026 – June 2027</span></div><div style="--c:var(--mcps);--cs:var(--mcps-soft)"><strong>Montgomery</strong>Pay: <span>2026–27</span><br>Health: <span>2027</span></div><div style="--c:var(--pgcps);--cs:var(--pgcps-soft)"><strong>Prince George's</strong>Pay: <span>2026–27</span><br>Health: <span>2027</span></div></div>
+  </details></div></section>
+</main>
+<footer><div class="wrap">
+  <p><strong>Washington, D.C. Metro Area School Districts — Teacher Pay &amp; Benefits Comparison</strong></p>
+  <p>This page is a summary for comparing districts. Official plan documents and contracts decide what you are paid and what is covered. Check current numbers with each district's Human Resources office before you make a job decision.</p>
+</div></footer>
+
+</body>
+</html>

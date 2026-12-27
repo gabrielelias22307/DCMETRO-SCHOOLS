@@ -661,6 +661,10 @@
   .qc td { vertical-align: top; text-align: center; padding: 8px 6px; border-right: 1px solid #e5e8ee; font-weight: 700; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; } .qc td:last-child { border-right: 0; } .qc td small { font-weight: 500; font-size: .76rem; color: #3f4856; line-height: 1.3; display: inline-block; } .qc td .perk { text-align: left; font-size: .78rem; font-weight: 500; line-height: 1.35; } .qc td.best { background: #dcfce7; color: #166534; } .qc td.best::before { content: "★ "; }
   .lv b.up { color: #166534; } .lv b.down { color: #9a3412; }
   @media (max-width: 700px) { .qc td { font-size: .9rem; padding: 7px 4px; overflow-wrap: break-word; } .qc td .perk { font-size: .74rem; } }
+
+  .cost { display: inline-flex; align-items: center; border: 2px solid color-mix(in srgb, var(--sec) 45%, #fff); border-radius: 10px; background: #fff; padding-left: 12px; } .cost i { font-style: normal; font-weight: 800; color: #3f4856; } .cost input { border: 0; background: transparent; font: inherit; font-size: 1.05rem; font-weight: 700; width: 116px; min-height: 42px; padding: 6px 8px; } .cost input:focus { outline: none; } .cost:focus-within { outline: 3px solid #f59e0b; outline-offset: 2px; }
+  .dg .on b { color: var(--sec); }
+  @media (max-width: 700px) { .dg th, .dg td { padding: 9px 2px; } .dg thead th { font-size: .73rem; line-height: 1.25; vertical-align: bottom; } }
  .homebar{margin:0 0 10px;display:flex;gap:8px;flex-wrap:wrap} .homebar a{color:#fff;text-decoration:none;font-weight:700;font-size:.9rem;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:6px 14px} .homebar a:hover{background:#fff;color:#1e3a8a} .region{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 18px;font-weight:700;font-size:.9rem} .region span{opacity:.9} .region a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:6px 14px} .region a:hover{background:rgba(255,255,255,.2)} .region a.on{background:#fff;color:#1e3a8a} </style>
 </head>
 <body>
@@ -731,7 +735,7 @@
   
 </section>
 
-<div class="group" id="g-pay" style="--sec:#1e3a8a"><h2>Pay</h2><p>Pay scales, raises over time, retirement and time off</p><div class="jump"><a href="#pay-finder">Pay Finder</a><a href="#long-view">The Long View</a><a href="#pay-day">Pay per Day</a><a href="#career">Pay Over Time</a><a href="#teacher-salary">Teacher Pay</a><a href="#admin-salary">Administrators</a><a href="#retirement">Retirement</a><a href="#leave-extras">Leave</a></div></div>
+<div class="group" id="g-pay" style="--sec:#1e3a8a"><h2>Pay</h2><p>Pay scales, raises over time, retirement and time off</p><div class="jump"><a href="#pay-finder">Pay Finder</a><a href="#long-view">The Long View</a><a href="#pay-day">Pay per Day</a><a href="#degree">Is the Degree Worth It?</a><a href="#career">Pay Over Time</a><a href="#teacher-salary">Teacher Pay</a><a href="#admin-salary">Administrators</a><a href="#retirement">Retirement</a><a href="#leave-extras">Leave</a></div></div>
 
 <section id="long-view" style="--sec:#0f766e">
   <h2 class="section-title">The Long View <span class="sub">Total pay over 10, 20 and 30 years for a teacher who starts new and stays</span></h2>
@@ -756,6 +760,33 @@
   </div>
   <p class="lead">"10 years" is a teacher hired with 10 years of experience. For Arlington, Falls Church and Loudoun that number is an estimate. "Top of scale" is the last regular step, before any long-service steps. Work days are for regular 10-month teachers. The length of the school day also differs, and it is not counted here.</p>
   
+</section>
+
+<section id="degree" style="--sec:#a21caf">
+  <h2 class="section-title">Is the Degree Worth It? <span class="sub">The extra pay a higher degree brings, and how long it takes to earn back what it costs</span></h2>
+  <div class="tool">
+    <div class="seg" role="group" aria-label="Degree" id="dg-degree"><button type="button" data-v="MA" aria-pressed="true">Master's</button><button type="button" data-v="MA30" aria-pressed="false">Master's + 30</button><button type="button" data-v="DOC" aria-pressed="false">Doctorate</button></div>
+    <p class="lead" id="dg-what"></p>
+    <div class="controls">
+      <div><label for="dg-cost">What it costs you</label><span class="cost"><i aria-hidden="true">$</i><input id="dg-cost" type="text" inputmode="numeric" autocomplete="off" value="20,000" aria-describedby="dg-hint"></span></div>
+      <div><label for="dg-when">When you finish it</label><select id="dg-when"><option value="0" selected>Before your first year</option><option value="5">After 5 years of teaching</option><option value="10">After 10 years of teaching</option><option value="15">After 15 years of teaching</option></select></div>
+    </div>
+    <p class="lead" id="dg-hint">$20,000 is only an example. Type your own cost, after any help from your district or grants.</p>
+    <div id="dg-say" class="say" aria-live="polite"></div>
+    <div id="dg-table"></div>
+  </div>
+  <details class="more"><summary>How this is worked out</summary>
+    <ul style="margin:8px 0 14px 18px; padding:0;">
+      <li>A Master's is compared with a Bachelor's. A Master's + 30 credits and a Doctorate are each compared with a Master's.</li>
+      <li>It follows one teacher who stays in the same district and moves up one step a year. "10 years" is that teacher's pay after 10 years there. "Top" is the last regular step in each column.</li>
+      <li>Years to earn it back: the extra pay is added up, year by year, from when you finish until it reaches the cost.</li>
+      <li>Extra pay is before taxes, so earning it back from take-home pay takes longer. Loan interest is not counted.</li>
+      <li>It uses this year's pay scales for every year and does not guess at future raises.</li>
+      <li>In some districts Bachelor's pay stops going up long before Master's pay does. That is why the extra at the top can be so large.</li>
+      <li>Some districts also have in-between columns, such as a Bachelor's + 15 credits. Those are not shown here.</li>
+    </ul>
+  <p class="src"><strong>Where this comes from:</strong> <a href="https://resources.finalsite.net/images/v1784751462/acpsk12vaus/nmhh8acz9ewglrpuxged/FY27TeacherSalaryScales.pdf" target="_blank" rel="noopener">ACPS: 2026–27 Teacher Salary Scales (dated 7/13/26)</a> · <a href="https://www.fcps.edu/salary-and-benefits/salary-scales/fy27" target="_blank" rel="noopener">FCPS: 2026–27 salary scales (teacher and school-based administrator)</a> · <a href="https://www.apsva.us/wp-content/uploads/sites/57/2026/11/Pay-Plan-26-27-combined.pdf" target="_blank" rel="noopener">APS: Pay Plan 2026–27</a> · <a href="https://www.fccps.org/page/salary-scales" target="_blank" rel="noopener">FCCPS: Salary scales page (2026–27 adopted teacher and leadership scales)</a> · <a href="https://aptg.co/DnpDq9" target="_blank" rel="noopener">LCPS: 2026–27 Teacher Salary Scale A (200 days)</a> · <a href="https://www.pwcs.edu/userfiles/servers/server_340140/file/school-board/exhibit-a-salary-scales-for-grade-12-for-fiscal-years-2026-and-2027.pdf" target="_blank" rel="noopener">PWCS: Teacher salary scales for 2025–26 and 2026–27 (Exhibit A)</a></p>
+  </details>
 </section>
 
 <section id="career" style="--sec:#6b21a8">
@@ -787,7 +818,7 @@
 </details></section>
 
 <section id="retirement" style="--sec:#4338ca">
-  <h2 class="section-title">Retirement <span class="sub">All six districts use the state pension (VRS)</span></h2>
+  <details class="fold"><summary><h2 class="section-title">Retirement <span class="sub">All six districts use the state pension (VRS)</span></h2></summary>
   <p class="lead">Fairfax and Alexandria add a second pension on top of the state one. Arlington, Falls Church, Loudoun and Prince William use the state pension alone.</p>
   <details class="more"><summary>Full retirement comparison</summary>
 
@@ -868,10 +899,10 @@
   
 </details>
   <p class="src"><strong>Where this comes from:</strong> <a href="https://www.varetire.org/retirement-plans/hybrid/" target="_blank" rel="noopener">Virginia Retirement System hybrid plan</a> · <a href="https://www.acps.k12.va.us/departments/human-resources/benefits" target="_blank" rel="noopener">ACPS benefits page (supplemental plan summary)</a></p>
-</section>
+</details></section>
 
 <section id="leave-extras" style="--sec:#0e7490">
-  <h2 class="section-title">Leave &amp; Other Benefits <span class="sub">Sick and personal days, disability, life insurance</span></h2>
+  <details class="fold"><summary><h2 class="section-title">Leave &amp; Other Benefits <span class="sub">Sick and personal days, disability, life insurance</span></h2></summary>
   <p class="lead">Alexandria gives 10-month teachers 11 sick days and 4 personal days a year. Fairfax gives 14 sick days, and 6 of them can be used as personal days. Loudoun gives 10 sick days to 10-month staff.</p>
   <details class="more"><summary>Full leave and benefits comparison</summary>
 
@@ -971,7 +1002,7 @@
   </table>
 </details>
   <p class="src"><strong>Where this comes from:</strong> <a href="https://resources.finalsite.net/images/v1656386359/acpsk12vaus/tpnpzcwg4dtggble9j6c/leave-accrual-reference-guide.pdf" target="_blank" rel="noopener">ACPS: Leave quick reference guide</a> · <a href="https://www.fcps.edu/about-fcps/employees/salary-and-benefits/benefits-package/time-away-work" target="_blank" rel="noopener">FCPS: Time away from work</a></p>
-</section>
+</details></section>
 
 <div class="group" id="g-health" style="--sec:#0f766e"><h2>Health</h2><p>What each plan costs and what it covers</p><div class="jump"><a href="#health-finder">Health Cost Finder</a><a href="#use-level">Low, Middle or High Use</a><a href="#health">Health Plans</a></div></div>
 
@@ -995,8 +1026,8 @@
       <li>For HSA plans, the money the district puts in your account is taken off the total.</li>
       <li>Falls Church prices include dental.</li>
     </ul>
-  </details>
   <p class="src"><strong>Where this comes from:</strong> <a href="https://resources.finalsite.net/images/v1777564525/acpsk12vaus/a0yed8wgpcr0ugrowrh2/FY2026ActiveRatesforwebsite.pdf" target="_blank" rel="noopener">ACPS: rates from July 1, 2026</a> · <a href="https://www.fcps.edu/sites/default/files/media/pdf/employee-benefits-premiums.pdf" target="_blank" rel="noopener">FCPS: 2027 medical and dental premium chart</a> · <a href="https://myhealth.kaiserpermanente.org/apsva/" target="_blank" rel="noopener">APS: 2027 Benefits Guide (a staff document; this link is the public Kaiser page for APS)</a> · <a href="https://www.fccps.org/page/benefits-overview-rates" target="_blank" rel="noopener">FCCPS: Benefits overview and rates (July 2026 – June 2027)</a> · <a href="https://aptg.co/Bx3q9V" target="_blank" rel="noopener">LCPS: 2027 health insurance rates</a> · <a href="https://www.pwcs.edu/userfiles/servers/server_340140/file/human-resources/benefits/general-benefits-info/2026-27_benefits_guide.pdf" target="_blank" rel="noopener">PWCS: 2026–27 Benefits Guide (premiums and plan details)</a></p>
+  </details>
 </section>
 
 <section id="health" style="--sec:#b3257a">
@@ -1298,7 +1329,7 @@
 <section id="housing" style="--sec:#7c3aed">
   <h2 class="section-title">Housing &amp; Commute <span class="sub">The cost to buy a typical home now, and travel time, in each district's county or city · ★ marks the lowest cost or shortest commute</span></h2>
   <div class="dashboard-wrap"><table class="dashboard" style="min-width: 1100px;"><thead><tr><th>What is compared</th><th class="acps-col">ACPS<br><small style="font-weight:500;">Alexandria</small></th><th class="fcps-col">FCPS<br><small style="font-weight:500;">Fairfax</small></th><th class="aps-col">APS<br><small style="font-weight:500;">Arlington</small></th><th class="fccps-col">FCCPS<br><small style="font-weight:500;">Falls Church</small></th><th class="lcps-col">LCPS<br><small style="font-weight:500;">Loudoun</small></th><th class="pwcs-col">PWCS<br><small style="font-weight:500;">Prince William</small></th></tr></thead><tbody><tr data-best="min"><td>Typical sale price<br><small>middle price of homes sold, all types</small></td><td data-d="ACPS" data-n="841182" style="--dc:var(--acps)">$841,182<br><small>3 months ending Nov 2026</small></td><td data-d="FCPS" data-n="732546" style="--dc:var(--fcps)">$732,546<br><small>3 months ending Nov 2026</small></td><td data-d="APS" data-n="812278" style="--dc:var(--aps)">$812,278<br><small>3 months ending Nov 2026</small></td><td data-d="FCCPS" data-n="1227441" style="--dc:var(--fccps)">$1,227,441<br><small>3 months ending Nov 2026</small></td><td data-d="LCPS" data-n="767429" style="--dc:var(--lcps)">$767,429<br><small>3 months ending Nov 2026</small></td><td data-d="PWCS" data-n="566788" style="--dc:var(--pwcs)" class="winner">$566,788<br><small>3 months ending Nov 2026</small></td></tr><tr><td>Down payment (20%)</td><td data-d="ACPS" style="--dc:var(--acps)">$168,236</td><td data-d="FCPS" style="--dc:var(--fcps)">$146,509</td><td data-d="APS" style="--dc:var(--aps)">$162,456</td><td data-d="FCCPS" style="--dc:var(--fccps)">$245,488</td><td data-d="LCPS" style="--dc:var(--lcps)">$153,486</td><td data-d="PWCS" style="--dc:var(--pwcs)">$113,358</td></tr><tr data-best="min"><td>Monthly mortgage payment<br><small>30 years, 7.15% rate, loan only</small></td><td data-d="ACPS" data-n="4545" style="--dc:var(--acps)">$4,545</td><td data-d="FCPS" data-n="3958" style="--dc:var(--fcps)">$3,958</td><td data-d="APS" data-n="4389" style="--dc:var(--aps)">$4,389</td><td data-d="FCCPS" data-n="6632" style="--dc:var(--fccps)">$6,632</td><td data-d="LCPS" data-n="4147" style="--dc:var(--lcps)">$4,147</td><td data-d="PWCS" data-n="3062" style="--dc:var(--pwcs)" class="winner">$3,062</td></tr><tr data-best="min"><td>Mortgage payments in a year</td><td data-d="ACPS" data-n="54541" style="--dc:var(--acps)">$54,541</td><td data-d="FCPS" data-n="47498" style="--dc:var(--fcps)">$47,498</td><td data-d="APS" data-n="52667" style="--dc:var(--aps)">$52,667</td><td data-d="FCCPS" data-n="79586" style="--dc:var(--fccps)">$79,586</td><td data-d="LCPS" data-n="49759" style="--dc:var(--lcps)">$49,759</td><td data-d="PWCS" data-n="36750" style="--dc:var(--pwcs)" class="winner">$36,750</td></tr><tr><td>Master's starting pay</td><td data-d="ACPS" style="--dc:var(--acps)">$65,801</td><td data-d="FCPS" style="--dc:var(--fcps)">$69,959</td><td data-d="APS" style="--dc:var(--aps)">$68,039</td><td data-d="FCCPS" style="--dc:var(--fccps)">$68,292</td><td data-d="LCPS" style="--dc:var(--lcps)">$70,278</td><td data-d="PWCS" style="--dc:var(--pwcs)">$72,000</td></tr><tr data-best="max"><td>Master's starting pay left after a year of payments<br><small>before taxes</small></td><td data-d="ACPS" data-n="11260" style="--dc:var(--acps)">$11,260</td><td data-d="FCPS" data-n="22461" style="--dc:var(--fcps)">$22,461</td><td data-d="APS" data-n="15372" style="--dc:var(--aps)">$15,372</td><td data-d="FCCPS" data-n="-11294" style="--dc:var(--fccps)">−$11,294</td><td data-d="LCPS" data-n="20519" style="--dc:var(--lcps)">$20,519</td><td data-d="PWCS" data-n="35250" style="--dc:var(--pwcs)" class="winner">$35,250</td></tr><tr data-best="min"><td>Share of Master's starting pay that goes to the mortgage</td><td data-d="ACPS" data-n="83" style="--dc:var(--acps)">83%</td><td data-d="FCPS" data-n="68" style="--dc:var(--fcps)">68%</td><td data-d="APS" data-n="77" style="--dc:var(--aps)">77%</td><td data-d="FCCPS" data-n="117" style="--dc:var(--fccps)">117%</td><td data-d="LCPS" data-n="71" style="--dc:var(--lcps)">71%</td><td data-d="PWCS" data-n="51" style="--dc:var(--pwcs)" class="winner">51%</td></tr><tr data-best="min"><td>Average commute, one way<br><small>all workers who live there</small></td><td data-d="ACPS" data-n="28.4" style="--dc:var(--acps)">28.4 minutes</td><td data-d="FCPS" data-n="28.9" style="--dc:var(--fcps)">28.9 minutes</td><td data-d="APS" data-n="26.2" style="--dc:var(--aps)" class="winner">26.2 minutes</td><td data-d="FCCPS" data-n="28.7" style="--dc:var(--fccps)">28.7 minutes</td><td data-d="LCPS" data-n="30.1" style="--dc:var(--lcps)">30.1 minutes</td><td data-d="PWCS" data-n="36.4" style="--dc:var(--pwcs)">36.4 minutes</td></tr><tr><td>Place measured</td><td data-d="ACPS" style="--dc:var(--acps)"><small>City of Alexandria</small></td><td data-d="FCPS" style="--dc:var(--fcps)"><small>Fairfax County</small></td><td data-d="APS" style="--dc:var(--aps)"><small>Arlington County</small></td><td data-d="FCCPS" style="--dc:var(--fccps)"><small>City of Falls Church</small></td><td data-d="LCPS" style="--dc:var(--lcps)"><small>Loudoun County</small></td><td data-d="PWCS" style="--dc:var(--pwcs)"><small>Prince William County</small></td></tr></tbody></table></div>
-  <div class="callout warn" style="margin-top:14px"><strong>Read with care:</strong>
+  <details class="more"><summary>How the payment is worked out, and what to watch for</summary>
     <ul style="margin:8px 0 0 18px; padding:0;">
       <li><strong>How the payment is worked out:</strong> the middle sale price of homes sold in that county or city, 20% down, a 30-year fixed loan at 7.15% (the national average on December 17, 2026).</li>
       <li>The payment covers the loan only. Property tax, home insurance and condo or homeowner fees are extra and differ by place.</li>
@@ -1306,7 +1337,7 @@
       <li>Commute time is the average for people who <strong>live</strong> there, going to any job. Your commute depends on where you live and which school you work in.</li>
       <li>You can live in one county and teach in another.</li>
     </ul>
-  </div>
+  </details>
   <p class="src"><strong>Where this comes from:</strong> <a href="https://www.freddiemac.com/pmms" target="_blank" rel="noopener">Freddie Mac weekly mortgage rate (7.15%, December 17, 2026)</a> · <a href="https://www.redfin.com/county/3032/VA/Alexandria/housing-market" target="_blank" rel="noopener">City of Alexandria home prices: Redfin</a> · <a href="https://www.redfin.com/county/2965/VA/Fairfax-County/housing-market" target="_blank" rel="noopener">Fairfax County home prices: Redfin</a> · <a href="https://www.redfin.com/county/2943/VA/Arlington-County/housing-market" target="_blank" rel="noopener">Arlington County home prices: Redfin</a> · <a href="https://www.redfin.com/county/3043/VA/Falls-Church/housing-market" target="_blank" rel="noopener">City of Falls Church home prices: Redfin</a> · <a href="https://www.redfin.com/county/2989/VA/Loudoun-County/housing-market" target="_blank" rel="noopener">Loudoun County home prices: Redfin</a> · <a href="https://www.redfin.com/county/3009/VA/Prince-William-County/housing-market" target="_blank" rel="noopener">Prince William County home prices: Redfin</a> · <a href="https://www.census.gov/quickfacts/fact/table/alexandriacityvirginia/PST045221" target="_blank" rel="noopener">City of Alexandria commute: Census QuickFacts</a> · <a href="https://www.census.gov/quickfacts/fact/table/fairfaxcountyvirginia/INC110223" target="_blank" rel="noopener">Fairfax County commute: Census QuickFacts</a> · <a href="https://www.census.gov/quickfacts/fact/table/loudouncountyvirginia,arlingtoncountyvirginia,fairfaxcountyvirginia,princewilliamcountyvirginia/HSG650221" target="_blank" rel="noopener">Arlington County commute: Census QuickFacts</a> · <a href="https://www.census.gov/quickfacts/fact/table/fallschurchcityvirginia/PST045225" target="_blank" rel="noopener">City of Falls Church commute: Census QuickFacts</a> · <a href="https://www.census.gov/quickfacts/fact/table/loudouncountyvirginia/HSG495224" target="_blank" rel="noopener">Loudoun County commute: Census QuickFacts</a> · <a href="https://www.census.gov/quickfacts/fact/table/princewilliamcountyvirginia/NES010218" target="_blank" rel="noopener">Prince William County commute: Census QuickFacts</a></p>
 </section>
 
@@ -1687,6 +1718,42 @@ function payDay(k){
   $("pd-say").innerHTML = '<div class="say">' + out.map(function(o){ return '<div><strong>' + esc(o[0]) + '</strong>' + esc(o[1]) + '</div>'; }).join("") + '</div>';
 }
 if ($("pd-table")){ seg("pd-stage", payDay); payDay("new"); }
+/* ---------- Is the Degree Worth It? ---------- */
+var DG_NAME = {MA: "Master's", MA30: "Master's + 30", DOC: "Doctorate"}, dgDeg = "MA";
+function dgExtra(d, y, deg){ return lvPay(d, y, deg) - lvPay(d, y, deg === "MA" ? "BA" : "MA"); }
+function dgBack(d, deg, cost, start){   /* whole years until the extra pay adds up to the cost; null = more than 30 */
+  var sum = 0; if (cost <= 0) return 0;
+  for (var n = 1; n <= 30; n++){ sum += dgExtra(d, start + n - 1, deg); if (sum >= cost) return n; }
+  return null;
+}
+function degree(){
+  var deg = dgDeg, start = +$("dg-when").value, cost = Math.min(+$("dg-cost").value.replace(/[^0-9.]/g, "") || 0, 1e6);
+  var N = function(d){ return M[d].short.replace(", MD", ""); }, base = deg === "MA" ? "Bachelor's" : "Master's";
+  $("dg-what").textContent = "Extra pay for a " + DG_NAME[deg] + " compared with a " + base + ".";
+  var none = function(d){ return deg === "DOC" && LANE_NOTE.DOC[d]; }, ds = ORDER.filter(function(d){ return !none(d); }), miss = ORDER.filter(none);
+  var rows = ds.map(function(d){ return {d: d, a: dgExtra(d, 0, deg), b: dgExtra(d, 10, deg), c: dgExtra(d, 99, deg), n: dgBack(d, deg, cost, start), f: dgExtra(d, start, deg)}; });
+  rows.sort(function(x, y){ return (x.n === null ? 99 : x.n) - (y.n === null ? 99 : y.n) || y.f - x.f; });
+  var yr = function(n){ return n === null ? "over 30 years" : n === 0 ? "no cost" : n + (n === 1 ? " year" : " years"); };
+  var h = '<table class="lv dg"><thead><tr><th scope="col">District</th><th scope="col">Extra at the start</th><th scope="col">Extra at 10 years</th><th scope="col">Extra at the top</th><th scope="col">Earned back in</th></tr></thead><tbody>';
+  var mx = {}; ["a", "b", "c"].forEach(function(k){ mx[k] = Math.max.apply(null, rows.map(function(r){ return r[k]; })); });
+  rows.forEach(function(r){
+    h += '<tr><th scope="row" style="--dc:var(--' + M[r.d].cls + ')">' + esc(N(r.d)) + '</th>' + ["a", "b", "c"].map(function(k){ return '<td' + (r[k] === mx[k] ? ' class="first"' : '') + '><b>' + money(r[k]) + (r[k] === mx[k] ? ' ★' : '') + '</b></td>'; }).join("") + '<td class="on"><b>' + yr(r.n) + '</b></td></tr>';
+  });
+  h += '</tbody></table>';
+  if (miss.length) h += '<p class="lead">' + names(miss.map(N)) + (miss.length > 1 ? " are" : " is") + ' not listed because the pay scale has no doctorate column. ' + miss.map(function(d){ return N(d) + "'s highest column is " + LANES.DOC[d].replace("MA+", "Master's + "); }).join(", and ") + '.</p>';
+  $("dg-table").innerHTML = h;
+  if (!cost){ $("dg-say").innerHTML = '<div><strong>Type a cost to see how long it takes to earn back</strong></div>'; return; }
+  var q = rows[0], z = rows[rows.length - 1], tie = rows.filter(function(r){ return r.n === q.n; }), out;
+  if (q.n === null) out = ["No district earns back " + money(cost) + " within 30 years", "The most extra pay when you finish is " + money(mx.a) + " a year."];
+  else if (q.n === z.n) out = ["Every district earns it back in " + yr(q.n), "The extra pay in that first year runs from " + money(Math.min.apply(null, rows.map(function(r){ return r.f; }))) + " to " + money(Math.max.apply(null, rows.map(function(r){ return r.f; }))) + "."];
+  else out = ["Earned back fastest: " + names(tie.map(function(r){ return N(r.d); })) + ", " + yr(q.n), N(z.d) + " takes longest, " + yr(z.n) + ". In the first year after you finish, " + N(q.d) + " pays " + money(q.f) + " extra and " + N(z.d) + " pays " + money(z.f) + (z.f >= q.f ? ", but " + N(q.d) + "'s extra pay grows faster." : ".")];
+  $("dg-say").innerHTML = '<div><strong>' + esc(out[0]) + '</strong>' + esc(out[1]) + '</div>';
+}
+if ($("dg-table")){
+  seg("dg-degree", function(v){ dgDeg = v; degree(); }); on("dg-when", "change", degree); on("dg-cost", "input", degree);
+  on("dg-cost", "change", function(){ var n = Math.min(Math.round(+$("dg-cost").value.replace(/[^0-9.]/g, "") || 0), 1e6); $("dg-cost").value = n.toLocaleString("en-US"); degree(); });
+  degree();
+}
 /* ---------- Quick Compare picker ---------- */
 (function(){
   var pick = $("qc-pick"), tab = document.querySelector("#qc-full table"); if (!pick || !tab) return;

@@ -677,6 +677,8 @@
   .askd button { font: inherit; font-size: .84rem; font-weight: 700; min-height: 38px; padding: 6px 13px; border-radius: 999px; border: 2px solid var(--dc); color: var(--dc); background: #fff; cursor: pointer; } .askd .cpall { margin: 0 14px 14px; background: var(--dc); color: #fff; } .askd button:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
   #mc-now { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   nav.toc details.mine { margin: 0; border: 0; border-radius: 0; padding: 0; background: #1e293b; } nav.toc .mine > summary, nav.toc .mine > summary:hover, #mc-now { color: #fff !important; } nav.toc .mine > summary .ml { color: #fcd34d; } .askd > summary, .askd > summary:hover { color: #1d2330; }
+  .mbtn { flex-wrap: wrap; } .mbtn a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; border-radius: 10px; border: 2px solid #94a3b8; color: #fff; font-weight: 800; text-decoration: none; } .mbtn a:hover { background: #fff; color: #1e293b; }
+  .prn { display: inline-flex; align-items: center; min-height: 44px; margin-top: 12px; padding: 8px 18px; border-radius: 999px; background: var(--sec); color: #fff !important; font-weight: 800; text-decoration: none; } @media print { .prn { display: none; } }
  .homebar{margin:0 0 10px;display:flex;gap:8px;flex-wrap:wrap} .homebar a{color:#fff;text-decoration:none;font-weight:700;font-size:.9rem;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:6px 14px} .homebar a:hover{background:#fff;color:#1e3a8a} .region{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 18px;font-weight:700;font-size:.9rem} .region span{opacity:.9} .region a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:6px 14px} .region a:hover{background:rgba(255,255,255,.2)} .region a.on{background:#fff;color:#1e3a8a} </style>
 </head>
 <body>
@@ -694,7 +696,7 @@
     <div><label for="mc-degree">Degree</label><select id="mc-degree"><option value="BA">Bachelor's</option><option value="MA" selected>Master's</option><option value="MA30">Master's + 30 credits</option><option value="DOC">Doctorate</option></select></div>
     <div><label for="mc-years">Years of teaching</label><div class="stepper"><button type="button" data-for="mc-years" data-step="-1" aria-label="One year less">−</button><input id="mc-years" type="number" inputmode="numeric" min="0" max="30" step="1" value="5"><button type="button" data-for="mc-years" data-step="1" aria-label="One year more">+</button></div></div>
     <div><label for="mc-who">Family</label><select id="mc-who"><option value="self">Just me</option><option value="fam" selected>My family</option><option value="two">My family, and my spouse works for the same district</option></select></div>
-    <div class="mbtn"><button type="button" id="mc-go">Use these everywhere</button><button type="button" id="mc-clear" hidden>Clear</button></div>
+    <div class="mbtn"><button type="button" id="mc-go">Use these everywhere</button><button type="button" id="mc-clear" hidden>Clear</button><a href="sheet.html">Print my one-page sheet</a></div>
     <p>Every tool on this page changes to match. You can still change one tool by itself. Your choices stay on this device.</p>
   </div>
 </details></nav>
@@ -747,6 +749,7 @@
     <div class="qc-pick" id="qc-pick" role="group" aria-label="Districts to compare"><button type="button" data-d="ACPS" aria-pressed="false" style="--dc:var(--acps)">Alexandria</button><button type="button" data-d="FCPS" aria-pressed="false" style="--dc:var(--fcps)">Fairfax</button><button type="button" data-d="APS" aria-pressed="false" style="--dc:var(--aps)">Arlington</button><button type="button" data-d="FCCPS" aria-pressed="false" style="--dc:var(--fccps)">Falls Church</button><button type="button" data-d="LCPS" aria-pressed="false" style="--dc:var(--lcps)">Loudoun</button><button type="button" data-d="PWCS" aria-pressed="false" style="--dc:var(--pwcs)">Prince William</button><button type="button" data-d="MCPS" aria-pressed="false" style="--dc:var(--mcps)">Montgomery</button><button type="button" data-d="PGCPS" aria-pressed="false" style="--dc:var(--pgcps)">Prince George&#x27;s</button></div>
     <p class="lead" id="qc-note" role="status"></p>
     <div id="qc-out"></div>
+    <a class="prn" href="sheet.html">Print these districts on one page →</a>
   </div>
   <details class="more" id="qc-full"><summary>Full table — all 8 districts</summary>
   <p class="lead">★ marks the best number in each row. <span class="mobile-hint">Swipe right to see more →</span></p>
@@ -1877,7 +1880,8 @@ function qcMine(ds){
 }
 (function(){
   var pick = $("qc-pick"), tab = document.querySelector("#qc-full table"); if (!pick || !tab) return;
-  var on_ = ORDER.slice(0, 3), open_ = false;
+  var on_ = ORDER.slice(0, 3), open_ = false, PK = "dcmetro-picks";
+  try { var sv = JSON.parse(localStorage.getItem(PK)); if (Array.isArray(sv)){ sv = sv.filter(function(d, i){ return ORDER.indexOf(d) > -1 && sv.indexOf(d) === i; }).slice(0, 3); if (sv.length > 1) on_ = sv; } } catch (e) {}
   function draw(){
     Array.prototype.forEach.call(pick.children, function(b){ b.setAttribute("aria-pressed", on_.indexOf(b.getAttribute("data-d")) > -1 ? "true" : "false"); });
     var ds = ORDER.filter(function(d){ return on_.indexOf(d) > -1; });
@@ -1900,7 +1904,7 @@ function qcMine(ds){
     var b = ev.target.closest("button"); if (!b) return; var d = b.getAttribute("data-d"), i = on_.indexOf(d), t = "";
     if (i > -1){ if (on_.length > 2) on_.splice(i, 1); else t = "Keep at least two. Tap another district to add it."; }
     else { on_.push(d); if (on_.length > 3) t = M[on_.shift()].short.replace(", MD", "") + " was taken out to make room. You can compare three at a time."; }
-    $("qc-note").textContent = t; draw();
+    $("qc-note").textContent = t; draw(); try { localStorage.setItem(PK, JSON.stringify(on_)); } catch (e) {}
   });
   draw();
 })();

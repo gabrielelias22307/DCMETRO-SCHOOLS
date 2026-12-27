@@ -48,7 +48,7 @@ h2.big{font-size:clamp(1.7rem,4vw,2.5rem);letter-spacing:-.02em;margin:64px 0 6p
 .tick .all{flex:none;display:inline-flex;align-items:center;min-height:40px;background:#fff;color:#1e3a8a;text-decoration:none;font-weight:900;font-size:.9rem;border-radius:999px;padding:0 16px} .tick .all:hover{background:#fde68a} .tick .msg{margin:0;line-height:44px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
 .tick .view.still{overflow-x:auto} .dtag{min-width:0}
 @media (max-width:640px){.tick .in{flex-wrap:wrap;gap:4px 10px;padding:8px 16px 10px}.tick .view{order:3;flex:1 0 100%}.tick .all{margin-left:auto}}
-</style>
+@media (max-width:380px){.t5card{min-width:0;width:auto;max-width:100%;box-sizing:border-box}*:has(> .t5card){grid-template-columns:minmax(0,1fr)!important}}</style>
 </head>
 <body>
 <script>(function(){var h=location.hash.slice(1),ids=["admin-salary", "career", "dashboard", "health", "health-finder", "housing", "leave-extras", "long-view", "overview", "pay-day", "pay-finder", "retirement", "scenarios", "sources", "start", "takeaways", "teacher-salary", "use-level"];if(h&&ids.indexOf(h)>-1)location.replace("compare-nova.html#"+h)})()</script>

@@ -38,10 +38,78 @@ h2.big{font-size:clamp(1.7rem,4vw,2.5rem);letter-spacing:-.02em;margin:64px 0 6p
 .band{margin-top:64px;border-radius:26px;padding:34px 30px;color:#fff;background:linear-gradient(125deg,#141a2b,#1e3a8a);display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap} .band h2{margin:0 0 4px;font-size:1.6rem} .band p{margin:0;color:#d7def0;max-width:560px}
 @media (max-width:900px){.t5{grid-template-columns:1fr 1fr}.t5 .t5card{grid-column:auto}.feat{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}}
 @media (max-width:600px){.t5,.feat{grid-template-columns:1fr}.t5 .t5card{grid-column:auto}.hero{padding:44px 0 84px}.stat b{font-size:1.6rem}.btn{width:100%;text-align:center}.band{padding:26px 22px}}
+
+.tick{background:#141a2b;color:#fff;border-bottom:4px solid #f59e0b} .tick .in{max-width:1180px;margin:0 auto;padding:8px 22px;display:flex;align-items:center;gap:12px}
+.tick .lab{flex:none;background:#f59e0b;color:#1f2937;font-weight:900;font-size:.82rem;border-radius:999px;padding:6px 13px} .tick .view{flex:1;min-width:0;overflow:hidden;position:relative;height:44px}
+.tick .run{display:flex;width:max-content;height:44px;align-items:center} .tick ul{display:flex;list-style:none;margin:0;padding:0;flex:none} .tick li{flex:none;padding-right:34px;white-space:nowrap}
+.tick li a{display:inline-flex;gap:9px;align-items:center;min-height:44px;text-decoration:none;font-weight:700;font-size:.95rem} .tick li a:hover b{text-decoration:underline} .tick li b{font-weight:800} .tick li small{color:#c9d1e4;font-size:.86rem;font-weight:600}
+.tick .run.go{animation:tick linear infinite} .tick .view:hover .run,.tick .view:focus-within .run,.tick .run.stop{animation-play-state:paused} @keyframes tick{to{transform:translateX(-50%)}}
+.tick a:focus-visible{outline-offset:-3px} .tick button{flex:none;font:inherit;font-weight:800;font-size:.86rem;min-height:40px;min-width:76px;border-radius:999px;border:1px solid rgba(255,255,255,.6);background:transparent;color:#fff;cursor:pointer} .tick button:hover{background:rgba(255,255,255,.16)} .tick button:focus-visible{outline:3px solid #f59e0b;outline-offset:2px} .tick button[hidden]{display:none}
+.tick .all{flex:none;display:inline-flex;align-items:center;min-height:40px;background:#fff;color:#1e3a8a;text-decoration:none;font-weight:900;font-size:.9rem;border-radius:999px;padding:0 16px} .tick .all:hover{background:#fde68a} .tick .msg{margin:0;line-height:44px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.tick .view.still{overflow-x:auto} .dtag{min-width:0}
+@media (max-width:640px){.tick .in{flex-wrap:wrap;gap:4px 10px;padding:8px 16px 10px}.tick .view{order:3;flex:1 0 100%}.tick .all{margin-left:auto}}
 </style>
 </head>
 <body>
-<script>(function(){var h=location.hash.slice(1),ids=["admin-salary", "career", "dashboard", "health", "health-finder", "housing", "leave-extras", "long-view", "overview", "pay-finder", "retirement", "scenarios", "sources", "start", "takeaways", "teacher-salary", "use-level"];if(h&&ids.indexOf(h)>-1)location.replace("compare.html#"+h)})()</script>
+<script>(function(){var h=location.hash.slice(1),ids=["admin-salary", "career", "dashboard", "health", "health-finder", "housing", "leave-extras", "long-view", "overview", "pay-day", "pay-finder", "retirement", "scenarios", "sources", "start", "takeaways", "teacher-salary", "use-level"];if(h&&ids.indexOf(h)>-1)location.replace("compare.html#"+h)})()</script>
+<section class="tick" id="ticker" aria-label="Newest job openings"><div class="in"><span class="lab">Now hiring</span>
+<div class="view"><p class="msg">Finding openings…</p></div><button type="button" hidden>Pause</button><a class="all" href="jobs.html">See all openings</a></div></section>
+<script>(function(){
+var JD={"ACPS": {"name": "Alexandria", "color": "#0f6a99", "page": "https://acps.schoolspring.com/"}, "FCPS": {"name": "Fairfax", "color": "#1f5e3a", "page": "https://www.fcps.edu/current-job-openings"}, "APS": {"name": "Arlington", "color": "#b45309", "page": "https://fa-ewxu-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/APS-Career-Site/jobs"}, "FCCPS": {"name": "Falls Church", "color": "#6b21a8", "page": "https://www.applitrack.com/fallschurchcity/onlineapp/default.aspx?all=1"}, "LCPS": {"name": "Loudoun", "color": "#991b1b", "page": "https://lcps.schoolspring.com/"}, "PWCS": {"name": "Prince William", "color": "#1e3a8a", "page": "https://jobs.pwcs.edu/workspace/wSpace.exe?Action=wsJobsMain"}, "MCPS": {"name": "Montgomery, MD", "color": "#b3257a", "page": "https://www.montgomeryschoolsmd.org/departments/careers/"}, "PGCPS": {"name": "Prince George's, MD", "color": "#0f766e", "page": "https://www.pgcps.org/careers"}},JREMOTE="https://gabrielelias22307.github.io/DCMETRO-SCHOOLS/jobs.csv";
+function jParse(t){var rows=[],row=[],c='',q=false,i,ch;t=String(t).replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n');
+  for(i=0;i<t.length;i++){ch=t[i];
+    if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}
+    else if(ch==='"'&&c.trim()===''){q=true;c=''}
+    else if(ch===','){row.push(c);c=''}
+    else if(ch==='\n'){row.push(c);rows.push(row);row=[];c=''}
+    else c+=ch}
+  row.push(c);rows.push(row);return rows}
+function jDate(s){var m,y,o,d,x;s=(s||'').trim();
+  if(m=/^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(s)){y=+m[1];o=+m[2];d=+m[3]}
+  else if(m=/^(\d{1,2})\/(\d{1,2})\/(\d{2}|\d{4})$/.exec(s)){o=+m[1];d=+m[2];y=+m[3];if(y<100)y+=2000}
+  else return null;
+  x=new Date(y,o-1,d);return x.getMonth()===o-1&&x.getDate()===d?x:null}
+function jShow(d){return d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}
+function jLink(s){try{var u=new URL((s||'').trim());return u.protocol==='https:'||u.protocol==='http:'?u.href:''}catch(e){return ''}}
+function jDistrict(s){s=(s||'').trim().toLowerCase();for(var k in JD)if(k.toLowerCase()===s||JD[k].name.toLowerCase()===s)return k;return ''}
+function jRead(t){var K=['district','job','school','subject','type','posted','closes','link'],pos={},out=[],now=new Date(),
+    today=new Date(now.getFullYear(),now.getMonth(),now.getDate()),rows=jParse(t),started=false;
+  K.forEach(function(k,i){pos[k]=i});
+  rows.forEach(function(r,n){
+    if(!r.some(function(x){return x.trim()}))return;
+    if(!started){started=true;var h=r.map(function(x){return x.trim().toLowerCase()});
+      if(h.indexOf('district')>-1&&h.indexOf('job')>-1){K.forEach(function(k){pos[k]=h.indexOf(k)});return}}
+    var o={n:n};K.forEach(function(k){o[k]=pos[k]>-1&&r[pos[k]]!=null?r[pos[k]].replace(/\s+/g,' ').trim():''});
+    o.district=jDistrict(o.district);if(!o.district||!o.job)return;
+    o.link=jLink(o.link);o.pd=jDate(o.posted);o.cd=jDate(o.closes);
+    if(o.cd&&o.cd<today)return;
+    out.push(o)});
+  return out.sort(function(a,b){return (b.pd?+b.pd:0)-(a.pd?+a.pd:0)||a.n-b.n})}
+function jGet(u){var c=window.AbortController?new AbortController():null,t=c&&setTimeout(function(){c.abort()},6000);
+  return fetch(u,{cache:'no-store',signal:c?c.signal:undefined}).then(function(r){if(!r.ok)throw 0;return r.text()})
+    .then(function(x){clearTimeout(t);if(/^\s*</.test(x))throw 0;return x},function(e){clearTimeout(t);throw e})}
+function jLoad(){return jGet(JREMOTE).catch(function(){return jGet('jobs.csv')}).then(jRead)}
+function jEl(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function jTag(d){var e=jEl('span','dtag',d);e.style.background=JD[d].color;return e}
+function jOut(a,u){a.href=u;a.target='_blank';a.rel='noopener noreferrer';return a}
+
+var box=document.getElementById('ticker'),view=box.querySelector('.view'),btn=box.querySelector('button'),still=matchMedia('(prefers-reduced-motion: reduce)'),run,list,paused=false;
+function say(t){view.textContent='';view.appendChild(jEl('p','msg',t))}
+function item(j){var li=jEl('li'),a=jEl('a');if(j.link)jOut(a,j.link);else a.href=box.querySelector('.all').getAttribute('href');
+  a.appendChild(jTag(j.district));a.appendChild(jEl('b','',j.job));if(j.school)a.appendChild(jEl('small','',j.school));li.appendChild(a);return li}
+function set(){var old=run.querySelector('[aria-hidden]');if(old)run.removeChild(old);run.className='run';run.style.animationDuration='';view.scrollLeft=0;
+  var move=!still.matches&&list.offsetWidth>view.clientWidth;view.classList.toggle('still',!move);btn.hidden=!move;if(!move)return;
+  var c=list.cloneNode(true);c.setAttribute('aria-hidden','true');[].forEach.call(c.querySelectorAll('a'),function(a){a.tabIndex=-1});run.appendChild(c);
+  run.style.animationDuration=Math.round(list.offsetWidth/45)+'s';run.className='run go'+(paused?' stop':'')}
+btn.addEventListener('click',function(){paused=!paused;run.classList.toggle('stop',paused);btn.textContent=paused?'Play':'Pause'});
+view.addEventListener('focusout',function(){if(!view.classList.contains('still'))view.scrollLeft=0});
+jLoad().then(function(jobs){var seen={},pick=jobs.filter(function(j){seen[j.district]=(seen[j.district]||0)+1;return seen[j.district]<3}).slice(0,16);
+  if(!pick.length)return say('No openings listed right now.');
+  view.textContent='';run=jEl('div','run');list=jEl('ul');pick.forEach(function(j){list.appendChild(item(j))});run.appendChild(list);view.appendChild(run);set();
+  var w=innerWidth,t;addEventListener('resize',function(){if(innerWidth!==w){w=innerWidth;clearTimeout(t);t=setTimeout(set,150)}});
+  if(still.addEventListener)still.addEventListener('change',set)
+}).catch(function(){say('Visit each district\u2019s jobs page.')})
+})()</script>
 <header class="hero"><div class="wrap">
   <p class="region"><span>Show:</span><a href="index.html" class="on" aria-current="page">All 8 districts</a><a href="nova.html">Northern Virginia only</a></p>
   <p class="pill">Northern Virginia + suburban Maryland · 2026–27 pay scales</p>
